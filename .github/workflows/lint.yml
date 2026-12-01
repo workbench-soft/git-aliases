@@ -48,3 +48,16 @@ jobs:
       - run: oxfmt --check
       - run: markdownlint-cli2
       - run: ./test.sh
+      - name: Smoke test the Windows cleanup launcher
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $repo = Join-Path $env:RUNNER_TEMP 'cleanup test repo'
+          git init $repo
+          if ($LASTEXITCODE -ne 0) { throw 'git init failed' }
+          powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File ./cleanup-worktrees.ps1 -Repository $repo
+          if ($LASTEXITCODE -ne 0) { throw 'cleanup launcher failed' }
+          $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $PWD 'Clean up worktrees.lnk'))
+          if ($link.TargetPath -ne (Join-Path $PWD 'cleanup-worktrees.cmd')) { throw 'wrong shortcut target' }
+          if (-not (Test-Path -LiteralPath (Join-Path $PWD '.cleanup-worktrees.ico'))) { throw 'missing icon' }
