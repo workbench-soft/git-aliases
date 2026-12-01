@@ -97,5 +97,12 @@ Write-Host "Clean up worktrees: $root" -ForegroundColor Cyan
 Write-Host 'Candidates have deleted upstream branches; this is not proof of a merged PR.'
 Write-Host 'Review the list and answer the existing git dbm confirmation prompts.'
 Write-Host ''
-git -C $root -c "gitaliases.dir=$aliasRepo" -c "alias.dbm=$alias" dbm
+# Environment-backed Git configuration preserves the quotes in the alias on
+# Windows PowerShell 5.1, whose native argument handling can strip them.
+$env:GIT_CONFIG_COUNT = '2'
+$env:GIT_CONFIG_KEY_0 = 'gitaliases.dir'
+$env:GIT_CONFIG_VALUE_0 = $aliasRepo
+$env:GIT_CONFIG_KEY_1 = 'alias.dbm'
+$env:GIT_CONFIG_VALUE_1 = $alias
+git -C $Repository dbm
 exit $LASTEXITCODE
