@@ -59,6 +59,19 @@ git clone git@github.com:workbench-soft/git-aliases.git "$HOME\.git-aliases"; po
 - **Line endings** [.gitattributes](.gitattributes) keeps the scripts on LF.
   Git for Windows checks files out with CRLF by default, and bash fails on CRLF.
 
+### Windows cleanup launcher
+
+Double-click `Clean up worktrees.lnk` in this clone, or double-click
+[cleanup-worktrees.cmd](cleanup-worktrees.cmd) directly. The installer and the
+first launcher run create the local shortcut with a custom Git cleanup icon.
+Run the launcher again to recreate the shortcut after moving the clone.
+
+Choose a Git repository in the folder picker (or drag its folder onto
+`cleanup-worktrees.cmd`). The launcher runs this clone's `git dbm` in that
+repository and keeps its confirmation prompts and output visible.
+A deleted upstream is not proof of a merged PR; review the candidates before
+confirming deletion.
+
 ### Update
 
 ```sh
