@@ -118,3 +118,9 @@ if (-not (Get-Command fzf -ErrorAction SilentlyContinue)) {
 Write-Host
 git -C $repo config core.hooksPath hooks
 Test-Install
+try {
+	& (Join-Path $PSScriptRoot 'cleanup-worktrees.ps1') -ShortcutOnly
+	Write-Host 'Created Clean up worktrees.lnk in the clone.'
+} catch {
+	Write-Warning "Could not create cleanup shortcut: $_"
+}
