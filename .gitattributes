@@ -7,3 +7,6 @@ CHANGELOG.md merge=union
 TODO.md merge=union
 docs/features.md merge=union
 docs/user-flows.md merge=union
+
+# Explorer launches batch scripts using Windows line endings.
+*.cmd text eol=crlf
