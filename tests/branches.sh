@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# branches checks, sourced by test.sh.
+git srmb >/dev/null 2>&1
+expect_eq 'git srmb moves HEAD to the merge base' "$(git rev-parse origin/main)" "$(git rev-parse HEAD)"
+
+git reset -q --hard
+git master >/dev/null 2>&1
+expect_eq 'git master lands on the default branch' main "$(git b)"
+
+git worktree add -q -b master-elsewhere "$tmp/master-elsewhere"
+echo keep >"$tmp/master-elsewhere/keep.txt"
+expect_refusal 'git master names the worktree that holds the default branch' "main is checked out at $tmp/work" git -C "$tmp/master-elsewhere" master
+expect_eq 'git master there keeps the local changes' yes "$(exists "$tmp/master-elsewhere/keep.txt")"
+git worktree remove --force "$tmp/master-elsewhere"
+git branch -q -D master-elsewhere
+
+# A copy of the alias, with a stub in place of the terminal question.
+mkdir -p "$tmp/master-alias/bin"
+cp "$repo/bin/git-master" "$repo/bin/_shared.sh" "$tmp/master-alias/bin/"
+# shellcheck disable=SC2016
+echo 'ask_yes() { [[ ${answer_yes:-no} == yes ]]; }' >>"$tmp/master-alias/bin/_shared.sh"
+git commit -q --allow-empty -m 'local only'
+expect_refusal 'git master lists the commits it would drop' 'local only' git -c gitaliases.dir="$tmp/master-alias" master
+expect_eq 'a no keeps the local commit' 'local only' "$(git log -1 --format=%s)"
+answer_yes=yes git -c gitaliases.dir="$tmp/master-alias" master >/dev/null 2>&1
+expect_eq 'a yes resets to the remote' "$(git rev-parse origin/main)" "$(git rev-parse HEAD)"
+git checkout -q --detach
+git commit -q --allow-empty -m 'detached only'
+expect_refusal 'git master lists the detached commits it would drop' 'detached only' git -c gitaliases.dir="$tmp/master-alias" master
+expect_eq 'a no keeps the detached commit' 'detached only' "$(git log -1 --format=%s)"
+git checkout -q main 2>/dev/null
+
+git co feature-x >/dev/null 2>&1
+expect_eq 'git co switches to a local branch' feature-x "$(git b)"
+
+git clone -q "$tmp/origin.git" "$tmp/elsewhere"
+git -C "$tmp/elsewhere" checkout -q -b remote-only
+git -C "$tmp/elsewhere" commit -q --allow-empty -m 'made elsewhere'
+git -C "$tmp/elsewhere" push -q -u origin remote-only
+
+git co remote-only >/dev/null 2>&1
+expect_eq 'git co fetches a branch only the remote has' remote-only "$(git b)"
+git clone -q --single-branch "$tmp/origin.git" "$tmp/single"
+git -C "$tmp/single" co remote-only >/dev/null 2>&1
+expect_eq 'git co fetches a branch a --single-branch clone lacks' remote-only "$(git -C "$tmp/single" b)"

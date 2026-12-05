@@ -123,7 +123,7 @@ comes from git, and the script doesn't print it.
 | `cp`                  | Stage all, commit, push. `-f` force-with-lease, `-p` skip hooks, `-s` skip staging, `--` makes the rest message |
 | `db`                  | Pick branches and worktrees in fzf (TAB for several), then delete them                                          |
 | `dbm`                 | Prune the remotes, then offer to delete branches and worktrees whose upstream is gone                           |
-| `hr`                  | Hard reset to HEAD and delete untracked files                                                                   |
+| `hr`                  | Preview a hard reset and untracked cleanup, then confirm; --force applies without asking                        |
 | `last`                | Show the last commit with its diff                                                                              |
 | `m`, `main`, `master` | Drop local changes and unpushed commits (after a question), fetch, hard reset to the default branch             |
 | `p`                   | Pull with rebase from the remote branch of the same name                                                        |
@@ -131,6 +131,19 @@ comes from git, and the script doesn't print it.
 | `sb`                  | Pick a local branch in fzf and switch to it, worktrees included                                                 |
 | `sr1`                 | Undo the last commit, and keep its changes staged                                                               |
 | `srmb`                | Soft reset to the merge base with the default branch, and keep the changes staged                               |
+
+### Discarding local work safely
+
+Use git hr --help before a reset: help and invalid options change nothing.
+Run git hr --dry-run to see the worktree, tracked changes and untracked
+files/folders affected. Plain git hr shows the same preview and asks in the
+terminal. Declining, or running without a terminal, keeps the work unchanged.
+
+Automation can deliberately use git hr --force. This skips the question but
+still prints the preview. The reset discards staged and unstaged changes and
+deletes untracked files. Ignored files and nested repositories stay unless they
+block a tracked path. Commit or copy work first; this command has no undo for
+discarded files.
 
 ### Deleting branches and worktrees
 
@@ -207,7 +220,7 @@ shell scripts and the Markdown:
 mise run format
 ```
 
-`test.sh` builds a repo and a `HOME` in a temp folder. It commits, pushes and
+`test.sh` builds disposable repos and an isolated Git config in a temp folder. It commits, pushes and
 resets for real there, and your own files stay untouched. On Windows it skips
 the folder name with a tab and a newline, since NTFS rejects it.
 
