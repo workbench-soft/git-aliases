@@ -1,9 +1,81 @@
 #!/usr/bin/env bash
-# Hard reset to HEAD and delete untracked files.
+# Preview a hard reset and untracked cleanup; confirm, or use --force to apply.
 set -euo pipefail
+
+usage() {
+	cat <<'EOF'
+usage: git hr [--dry-run | --force]
+
+Preview tracked changes and untracked files before discarding them.
+With no flag, ask for confirmation in the terminal. Without a terminal, cancel.
+
+  -n, --dry-run  show the affected worktree and files; change nothing
+  -f, --force    apply after the preview without asking (for automation)
+  -h, --help     show this help; change nothing
+
+This discards staged and unstaged changes and deletes untracked files/folders.
+Ignored files and nested repositories stay unless they block a tracked path.
+Commit or copy work you need first. git hr has no undo for discarded files.
+EOF
+}
+
+mode=confirm
+for arg; do
+	case $arg in
+		-h | --help)
+			usage
+			exit 0
+			;;
+		-n | --dry-run)
+			[[ $mode != force ]] || {
+				echo 'error: --dry-run and --force cannot be combined' >&2
+				exit 2
+			}
+			mode=preview
+			;;
+		-f | --force)
+			[[ $mode != preview ]] || {
+				echo 'error: --dry-run and --force cannot be combined' >&2
+				exit 2
+			}
+			mode=force
+			;;
+		*)
+			printf 'error: unknown option: %s. Run git hr --help.\n' "$arg" >&2
+			exit 2
+			;;
+	esac
+done
+
 # shellcheck source=bin/_shared.sh
 . "$(dirname "$0")/_shared.sh"
+need_command git
+root=$(git rev-parse --show-toplevel 2>/dev/null) || abort 'not in a working tree; open a repository first'
+cd "$root"
+head=$(git rev-parse --verify HEAD 2>/dev/null) || abort 'no commit to reset to; inspect git status and commit first'
 
-# Ignored files stay, since clean runs without -x.
+tracked=$(git diff --name-status HEAD --)
+untracked=$(git clean -nd)
+printf 'Worktree: %s\n' "$root"
+if [[ -z $tracked && -z $untracked ]]; then
+	echo 'Nothing to discard or remove.'
+	exit 0
+fi
+printf '\nTracked changes to discard:\n%s\n' "${tracked:-  none}"
+printf '\nUntracked files/folders to remove:\n%s\n' "${untracked:-  none}"
+echo 'Untracked paths blocking a tracked file may also be overwritten. Commit or copy anything you need.'
+if [[ $mode == preview ]]; then
+	echo 'Preview only. Run git hr to confirm, or git hr --force to apply without asking.'
+	exit 0
+fi
+if [[ $mode == confirm ]] && ! ask_yes 'Discard these changes and remove these files? There is no undo'; then
+	abort 'cancelled; nothing changed. Use --dry-run to review or --force for deliberate automation'
+fi
+if [[ $(git rev-parse HEAD) != "$head" || $(git diff --name-status HEAD --) != "$tracked" || $(git clean -nd) != "$untracked" ]]; then
+	abort 'the affected files changed after the preview; review them again with git hr'
+fi
+
+# clean keeps ignored files; reset can overwrite paths blocking tracked files.
 trace_run git reset --hard HEAD
 trace_run git clean -fd
+echo 'Reset complete. HEAD is unchanged; the listed local changes were discarded.'

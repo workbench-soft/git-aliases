@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Safe reset** Help never changes files. git hr previews and asks before discarding work; --dry-run only previews and --force explicitly applies for automation.
+
 - **Clean checkout** `cleanup-worktrees.cmd` sat in git with CRLF ends while `.gitattributes` stores LF, so every clone showed it as changed and blocked the workspace pull. It now sits in git with LF and checks out with CRLF as before.
 - **No release for docs** Release runs the shared `affected` step of `workbench-soft/ci` with `since: release`, so a push that changed only Markdown or `docs/` since the last tag cuts no release. Proof with `affected.ts --since release`: code commit `e85cebb` gives `run=true`, docs commit `b101951` gives `run=false`.
 - **Safer, faster db and dbm** they ask once before deleting branches with commits on no remote, and delete plain branches in one call.

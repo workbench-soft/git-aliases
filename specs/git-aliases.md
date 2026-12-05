@@ -84,3 +84,10 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **`git master`** on a detached HEAD it lists the commits no branch holds and asks before it drops them. A branch name that starts with a dash stops it, since git would read the name as an option. The fetch uses the full refspec, so a tag of the same name can't stand in for the branch.
 - **Hook** `hooks/pre-commit` runs `lint.sh`, oxfmt and markdownlint-cli2, as CI does. A tool that doesn't run in the clone yet gets skipped with a hint.
 - **Docs** `docs/features.md`, `docs/user-flows.md`, `docs/architecture.md` and `README.md`.
+
+## Safe hard reset
+
+- Help and invalid flags MUST exit before Git runs.
+- The default hard reset MUST preview tracked and untracked changes and ask in the terminal; without a terminal it MUST cancel.
+- --dry-run MUST make no changes. --force MAY skip the question for deliberate automation, with the same preview.
+- The command MUST name the worktree, keep HEAD unchanged and explain that discarded content has no command-level undo.
