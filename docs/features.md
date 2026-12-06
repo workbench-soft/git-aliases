@@ -42,6 +42,13 @@ Spec: [delete-branches-and-worktrees](../specs/delete-branches-and-worktrees.md)
 
 Spec: [git-aliases](../specs/git-aliases.md), [windows-setup](../specs/windows-setup.md).
 
+## Commit checks
+
+- **What it gives** validates the staged snapshot with repo lint and staged formatting checks; unstaged edits and untracked files do not affect the result.
+- **Limits** tools that do not run in the original checkout retain the existing skip notice. CI still runs the full checks.
+
+Spec: [git-aliases](../specs/git-aliases.md).
+
 ## Releases
 
 - **What it gives** a tagged release such as `v2026.10.30.1` for each push to `main` that passes `lint`. Its notes list the commits since the release before.
