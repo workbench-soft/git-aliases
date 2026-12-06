@@ -24,7 +24,8 @@ Both installers do these steps:
 - **`git sb`** offer to load a shell function so `git sb` can change folder.
   [The reason](#why-git-sb-needs-a-shell-function).
 - **Hooks** set `core.hooksPath` to [hooks/](hooks), so each commit here runs
-  the lint.
+  lint on a temporary snapshot of the Git index. Unstaged edits and untracked
+  files stay outside the checks.
 - **Check** warn when git is older than 2.36, then run `git a` to prove the
   install worked.
 
