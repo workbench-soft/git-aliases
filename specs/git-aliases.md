@@ -85,6 +85,13 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Hook** `hooks/pre-commit` runs `lint.sh`, oxfmt and markdownlint-cli2, as CI does. A tool that doesn't run in the clone yet gets skipped with a hint.
 - **Docs** `docs/features.md`, `docs/user-flows.md`, `docs/architecture.md` and `README.md`.
 
+### 2026-12-06 Resolve remote branches by their full refs
+
+- **Why** A tag named `origin/main` or `origin/feature` can shadow the remote-tracking branch after a successful fetch. Checkout can fail, rebase and reset can select the wrong commit, and the unpushed-commit check can compare against the wrong target.
+- **Changes** `git co`, `git r`, `git master` and `git srmb` MUST use `refs/remotes/<remote>/<branch>` when selecting the remote-tracking revision. Existing confirmations and behavior MUST remain intact.
+- **Checks** Regression tests MUST create colliding tags and verify checkout, both rebase modes, reset and merge-base selection against the actual remote branch.
+- **Docs** Update `docs/features.md`, `README.md` and `CHANGELOG.md`.
+
 ## Safe hard reset
 
 - Help and invalid flags MUST exit before Git runs.

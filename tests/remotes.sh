@@ -53,6 +53,27 @@ expect_eq 'git co fetches the branch, not a tag of the same name' 'twin-co|twin 
 git -C "$tmp/twin" master >/dev/null 2>&1
 expect_eq 'git master resets to the branch, not a tag of the same name' 'twin ahead' "$(git -C "$tmp/twin" log -1 --format=%s)"
 
+# A tag can also shadow a remote-tracking ref after fetch, not just the branch.
+git -C "$tmp/twin" tag origin/main HEAD^
+git -C "$tmp/twin" tag origin/ref-proof HEAD^
+git -C "$tmp/twin-ahead" push -q origin HEAD:refs/heads/ref-proof
+git -C "$tmp/twin" co ref-proof >/dev/null 2>&1 || true
+expect_eq 'git co uses the full remote ref despite a colliding tag' 'ref-proof|twin ahead' "$(git -C "$tmp/twin" b)|$(git -C "$tmp/twin" log -1 --format=%s)"
+git -C "$tmp/twin" checkout -q twin-co
+git -C "$tmp/twin" master >/dev/null 2>&1 || true
+expect_eq 'git master uses the actual remote tip despite a colliding tag' 'main|twin ahead' "$(git -C "$tmp/twin" b)|$(git -C "$tmp/twin" log -1 --format=%s)"
+git -C "$tmp/twin" checkout -q -b ref-rebase refs/remotes/origin/main^
+git -C "$tmp/twin" r >/dev/null 2>&1 || true
+expect_eq 'git r uses the full default remote ref' 'twin ahead' "$(git -C "$tmp/twin" log -1 --format=%s)"
+git -C "$tmp/twin" checkout -q -b ref-rebase-explicit refs/remotes/origin/main^
+git -C "$tmp/twin" r ref-proof >/dev/null 2>&1 || true
+expect_eq 'git r uses the full explicit remote ref' 'twin ahead' "$(git -C "$tmp/twin" log -1 --format=%s)"
+git -C "$tmp/twin" checkout -q -b ref-reset refs/remotes/origin/main
+status=0
+git -C "$tmp/twin" srmb >/dev/null 2>&1 || status=$?
+expect_eq 'git srmb succeeds despite a colliding tag' 0 "$status"
+expect_eq 'git srmb uses the full default remote ref' 'twin ahead' "$(git -C "$tmp/twin" log -1 --format=%s)"
+
 # A remote can name its HEAD branch --upload-pack=<command>, and a clone lands on
 # it. Git runs that command for a remote on disk when the name reaches it as a flag.
 git clone -q "$tmp/origin.git" "$tmp/dash"

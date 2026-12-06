@@ -6,6 +6,7 @@ Short git aliases, ready for any machine.
 
 - **What it gives** short commands for common git work, such as `git co`, `git cp` and `git last`.
 - **Where** run `git a` to list each alias with what it does.
+- **Remote branches** checkout, rebase and reset select the full remote-tracking reference when a tag shares its name.
 - **Limits** each alias starts bash, so it takes about 0.3 s on Windows.
 
 Spec: [git-aliases](../specs/git-aliases.md).

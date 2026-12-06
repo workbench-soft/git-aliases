@@ -6,6 +6,6 @@ set -euo pipefail
 
 remote=$(pick_remote)
 default_branch=$(remote_head_branch "$remote")
-fork_point=$(git merge-base HEAD "$remote/$default_branch")
+fork_point=$(git merge-base HEAD "refs/remotes/$remote/$default_branch")
 
 trace_run git reset --soft "$fork_point"
