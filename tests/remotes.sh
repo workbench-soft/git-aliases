@@ -69,7 +69,9 @@ git -C "$tmp/twin" checkout -q -b ref-rebase-explicit refs/remotes/origin/main^
 git -C "$tmp/twin" r ref-proof >/dev/null 2>&1 || true
 expect_eq 'git r uses the full explicit remote ref' 'twin ahead' "$(git -C "$tmp/twin" log -1 --format=%s)"
 git -C "$tmp/twin" checkout -q -b ref-reset refs/remotes/origin/main
-git -C "$tmp/twin" srmb >/dev/null 2>&1 || true
+status=0
+git -C "$tmp/twin" srmb >/dev/null 2>&1 || status=$?
+expect_eq 'git srmb succeeds despite a colliding tag' 0 "$status"
 expect_eq 'git srmb uses the full default remote ref' 'twin ahead' "$(git -C "$tmp/twin" log -1 --format=%s)"
 
 # A remote can name its HEAD branch --upload-pack=<command>, and a clone lands on
