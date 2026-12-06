@@ -92,6 +92,13 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Checks** Regression tests MUST create colliding tags and verify checkout, both rebase modes, reset and merge-base selection against the actual remote branch.
 - **Docs** Update `docs/features.md`, `README.md` and `CHANGELOG.md`.
 
+### 2026-12-06 Validate the staged commit snapshot
+
+- **Why** A working-copy check can miss an error in the index or reject a valid staged file because of an unstaged edit.
+- **Changes** The pre-commit hook MUST validate a temporary snapshot of the Git index, preserve index modes, leave the working tree and index intact, and resolve available mise tools from the original checkout.
+- **Checks** Regression tests MUST reject staged errors, accept valid staged content despite unstaged and untracked edits, preserve the index, and propagate lint failures through mise.
+- **Docs** Update `README.md`, `docs/features.md`, `CHANGELOG.md` and the resolved TODO.
+
 ## Safe hard reset
 
 - Help and invalid flags MUST exit before Git runs.
