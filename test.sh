@@ -42,6 +42,8 @@ trap 'rm -rf "$tmp"' EXIT
 . "$repo/tests/powershell.sh"
 # shellcheck source=tests/installer.sh
 . "$repo/tests/installer.sh"
+# shellcheck source=tests/pre-commit.sh
+. "$repo/tests/pre-commit.sh"
 
 # ----------------------------------------------------------------------------
 
