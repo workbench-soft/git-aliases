@@ -1,10 +1,7 @@
 #!/usr/bin/env bash
-# install.sh sets core.hooksPath to this folder, so each commit passes the
-# checks CI runs: lint.sh, then oxfmt and markdownlint-cli2 when they run here.
+# Check the index snapshot, not the user's working copy.
 set -euo pipefail
 
-# A mise shim sits on PATH even where mise.toml isn't trusted, so the tool has
-# to run once on no files before the hook counts on it.
 runs() {
 	if "$@" >/dev/null 2>&1; then
 		return 0
@@ -13,26 +10,57 @@ runs() {
 	return 1
 }
 
-cd "$(git rev-parse --show-toplevel)"
-./lint.sh
+check_snapshot() {
+	local snapshot=$1 git_dir=$2 index_file=$3 file
+	shift 3
+	export GIT_DIR=$git_dir GIT_INDEX_FILE=$index_file GIT_WORK_TREE=$snapshot
+	cd "$snapshot"
+	bash ./lint.sh
+	(($#)) || return 0
 
-# Only the staged files count, so a scratch file or an unstaged edit can't
-# block the commit.
+	local markdown=()
+	for file in "$@"; do
+		[[ $file == *.md ]] && markdown+=("$file")
+	done
+	if runs oxfmt --version; then
+		oxfmt --check --no-error-on-unmatched-pattern "$@"
+	fi
+	if ((${#markdown[@]})) && runs markdownlint-cli2 --no-globs; then
+		markdownlint-cli2 --no-globs "${markdown[@]}"
+	fi
+}
+
+if [[ ${1-} == --snapshot ]]; then
+	shift
+	check_snapshot "$@"
+	exit
+fi
+
+hook=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
+cd "$(git rev-parse --show-toplevel)"
+git_dir=$(git rev-parse --absolute-git-dir)
+index_file=$(git rev-parse --path-format=absolute --git-path index)
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+mkdir "$scratch/tree"
+# Native Git on Windows needs a native absolute worktree path in the environment.
+case $(uname -s) in
+	MINGW* | MSYS* | CYGWIN*) snapshot=$(cd "$scratch/tree" && pwd -W) ;;
+	*) snapshot=$(cd "$scratch/tree" && pwd -P) ;;
+esac
+
+git checkout-index --all --ignore-skip-worktree-bits --prefix="$snapshot/"
+git diff --cached --name-only --diff-filter=ACMR -z >"$scratch/staged"
 staged=()
 while IFS= read -r -d '' file; do
-	staged+=("$file")
-done < <(git diff --cached --name-only --diff-filter=ACMR -z)
-((${#staged[@]})) || exit 0
+	# Prefix paths so a filename beginning with a dash cannot become an option.
+	staged+=("./$file")
+done <"$scratch/staged"
 
-markdown=()
-for file in "${staged[@]}"; do
-	[[ $file == *.md ]] && markdown+=("$file")
-done
-
-if runs oxfmt --version; then
-	oxfmt --check --no-error-on-unmatched-pattern "${staged[@]}"
-fi
-# --no-globs keeps the config from adding every Markdown file in the tree.
-if ((${#markdown[@]})) && runs markdownlint-cli2 --no-globs; then
-	markdownlint-cli2 --no-globs "${markdown[@]}"
+# Resolve mise tools in the real checkout; a temporary directory is not a
+# trusted mise project. Never trust the staged configuration implicitly.
+if command -v mise >/dev/null 2>&1 && mise exec -- true >/dev/null 2>&1; then
+	mise exec -- bash "$hook" --snapshot "$snapshot" "$git_dir" "$index_file" "${staged[@]}"
+else
+	check_snapshot "$snapshot" "$git_dir" "$index_file" "${staged[@]}"
 fi

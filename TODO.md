@@ -4,7 +4,6 @@
 
 - [ ] Fix `git c --author "X <x>" msg` putting the author into the message. The fix changes how `git c` reads flags. [app-audit]
 - [ ] Remove the personal email from old commits in this public repo. It needs a history rewrite. [app-audit]
-- [ ] Fix the commit hook checking the working copy of each staged file, so an unstaged edit in a staged file can still block the commit. The fix needs a temp index or a checkout of the staged blobs. [app-audit]
 
 ## Other
 
