@@ -7,6 +7,7 @@ set -euo pipefail
 remote=$(pick_remote)
 target=$(remote_head_branch "$remote")
 need_plain_branch "$target"
+remote_ref="refs/remotes/$remote/$target"
 
 # git refuses to check out a branch another worktree holds, so stop before any change.
 holder=$(worktree_of "$target")
@@ -19,7 +20,7 @@ fi
 trace_run git fetch "$remote" "+refs/heads/$target:refs/remotes/$remote/$target"
 
 if git show-ref --verify --quiet "refs/heads/$target"; then
-	unpushed=$(git log --oneline "$remote/$target..refs/heads/$target")
+	unpushed=$(git log --oneline "$remote_ref..refs/heads/$target")
 	if [[ -n $unpushed ]]; then
 		echo "$target has commits that $remote/$target lacks:"
 		printf '%s\n' "$unpushed"
@@ -48,7 +49,7 @@ fi
 if git show-ref --verify --quiet "refs/heads/$target"; then
 	trace_run git checkout "$target"
 else
-	trace_run git checkout -b "$target" --track "$remote/$target"
+	trace_run git checkout -b "$target" --track "$remote_ref"
 fi
 
-trace_run git reset --hard "$remote/$target"
+trace_run git reset --hard "$remote_ref"

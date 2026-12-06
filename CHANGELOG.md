@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Unambiguous remote branches** `git co`, `git r`, `git master` and `git srmb` select the actual remote-tracking branch even when a tag has the same name. Checkout, rebase and reset use the intended revision.
+
 - **Safe reset** Help never changes files. git hr previews and asks before discarding work; --dry-run only previews and --force explicitly applies for automation.
 
 - **Clean checkout** `cleanup-worktrees.cmd` sat in git with CRLF ends while `.gitattributes` stores LF, so every clone showed it as changed and blocked the workspace pull. It now sits in git with LF and checks out with CRLF as before.

@@ -178,6 +178,8 @@ shows its folder. `db` also offers detached worktrees, which have no branch.
 The remote is `origin`, or the single remote when it has another name. The
 default branch comes from `<remote>/HEAD`, then `master`, then `main`. When
 `<remote>/HEAD` is missing, run `git remote set-head origin --auto`.
+The checkout, rebase and reset aliases use full remote-tracking refs so a tag
+such as `origin/main` cannot stand in for the branch.
 
 ## Adding or changing an alias
 
