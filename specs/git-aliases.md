@@ -118,6 +118,13 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Checks** The Bash alias-cleanup and zsh-wrapper prompts MUST preserve the original files and create no backups on refusal. On acceptance, each existing file MUST have a byte-identical backup, unrelated configuration MUST survive, and rerunning the wrapper MUST leave the profile unchanged.
 - **Scope** These checks cover the optional prompts, not the separate global config linking step or PowerShell installer.
 
+### 2026-12-07 Refresh the default rebase target in restricted clones
+
+- **Why** A clone fetching only a topic branch can retain a stale default remote-tracking ref, so `git r` reports success without rebasing onto new default-branch commits.
+- **Changes** `git r` MUST fetch the selected default branch by its full refspec before rebasing, even when the configured fetch refspec excludes it.
+- **Checks** A scratch single-branch clone MUST rebase onto a newer default-branch commit without widening its configured fetch refspec.
+- **Docs** Update `README.md`, `docs/features.md` and `CHANGELOG.md`.
+
 ## Safe hard reset
 
 - Help and invalid flags MUST exit before Git runs.

@@ -8,7 +8,7 @@ Short git aliases, ready for any machine.
 - **Where** run `git a` to list each alias with what it does.
 - **Commit author** `git c` accepts a separate `--author` value or `--author=...` without adding it to the message.
 - **Safe checkout** `git co` refuses dash-prefixed branch names before checkout.
-- **Remote branches** checkout, rebase and reset select the full remote-tracking reference when a tag shares its name.
+- **Remote branches** checkout, rebase and reset select the full remote-tracking reference when a tag shares its name. `git r` refreshes the default branch even when the configured fetch refspec excludes it.
 - **Limits** each alias starts bash, so it takes about 0.3 s on Windows.
 
 Spec: [git-aliases](../specs/git-aliases.md).

@@ -49,3 +49,16 @@ expect_eq 'git co fetches a branch only the remote has' remote-only "$(git b)"
 git clone -q --single-branch "$tmp/origin.git" "$tmp/single"
 git -C "$tmp/single" co remote-only >/dev/null 2>&1
 expect_eq 'git co fetches a branch a --single-branch clone lacks' remote-only "$(git -C "$tmp/single" b)"
+
+# The default branch is outside the configured fetch refspec of this clone.
+git clone -q --single-branch --branch remote-only "$tmp/origin.git" "$tmp/restricted"
+git -C "$tmp/restricted" fetch -q origin '+refs/heads/main:refs/remotes/origin/main'
+git -C "$tmp/restricted" symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/main
+git -C "$tmp/elsewhere" checkout -q main
+git -C "$tmp/elsewhere" commit -q --allow-empty -m 'new default tip'
+git -C "$tmp/elsewhere" push -q origin main
+new_default=$(git -C "$tmp/elsewhere" rev-parse HEAD)
+git -C "$tmp/restricted" r >/dev/null 2>&1
+expect_eq 'git r refreshes the excluded default ref' "$new_default" "$(git -C "$tmp/restricted" rev-parse refs/remotes/origin/main)"
+expect_eq 'git r rebases onto the new default tip' "$new_default" "$(git -C "$tmp/restricted" merge-base HEAD "$new_default")"
+expect_eq 'git r preserves the configured fetch refspec' '+refs/heads/remote-only:refs/remotes/origin/remote-only' "$(git -C "$tmp/restricted" config --get remote.origin.fetch)"

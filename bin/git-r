@@ -32,7 +32,7 @@ remote=$(pick_remote)
 if [[ -z ${1:-} ]]; then
 	# A failed lookup ends the script only from an assignment, so it comes first.
 	default_branch=$(remote_head_branch "$remote")
-	trace_run git fetch "$remote"
+	trace_run git fetch "$remote" "+refs/heads/$default_branch:refs/remotes/$remote/$default_branch"
 	trace_run git rebase "refs/remotes/$remote/$default_branch"
 	exit 0
 fi
