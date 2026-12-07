@@ -56,6 +56,20 @@ expect_refusal 'a changed preview cancels before applying' 'changed after the pr
 	git -C "$hr_repo" -c gitaliases.dir="$tmp/hr-cancel" hr
 expect_eq 'changed-preview cancellation preserves edits' $'staged\nunstaged' "$(<"$hr_repo/tracked.txt")"
 
+# Changing only the index or only the worktree list must cancel independently.
+printf '\nask_yes() { echo late >staged-after-preview; git add -- staged-after-preview; return 0; }\n' >>"$tmp/hr-cancel/bin/_shared.sh"
+expect_refusal 'a changed staged list cancels before applying' 'changed after the preview' \
+	git -C "$hr_repo" -c gitaliases.dir="$tmp/hr-cancel" hr
+expect_eq 'late staged file remains in the index' late "$(git -C "$hr_repo" show :staged-after-preview)"
+expect_eq 'staged-list cancellation preserves original staged text' staged "$(git -C "$hr_repo" show :tracked.txt)"
+
+printf '\nask_yes() { echo late >>.gitignore; return 0; }\n' >>"$tmp/hr-cancel/bin/_shared.sh"
+expect_refusal 'a changed unstaged list cancels before applying' 'changed after the preview' \
+	git -C "$hr_repo" -c gitaliases.dir="$tmp/hr-cancel" hr
+expect_eq 'late unstaged change remains in the worktree' $'*.cache\nlate' "$(<"$hr_repo/.gitignore")"
+expect_eq 'both cancellations preserve original unstaged edits' $'staged\nunstaged' "$(<"$hr_repo/tracked.txt")"
+expect_eq 'both cancellations preserve the commit' "$hr_head" "$(git -C "$hr_repo" rev-parse HEAD)"
+
 git -C "$hr_repo" hr --force >/dev/null 2>&1
 expect_eq 'explicit apply restores tracked text' original "$(<"$hr_repo/tracked.txt")"
 expect_eq 'explicit apply clears staged changes' '' "$(git -C "$hr_repo" diff --cached --name-only)"
