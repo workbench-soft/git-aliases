@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Commit author** `git c --author` forwards a separate author value instead of adding it to the commit message.
+
 - **Safe checkout** `git co` rejects dash-prefixed branch names without changing HEAD.
 
 - **Safe reset** Preview staged and unstaged changes separately so an unstaged restoration cannot hide changes in the index.

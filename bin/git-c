@@ -14,7 +14,14 @@ flag_help=(
 commit_flags=()
 words=()
 past_dashes=0
+author_pending=0
 for arg in "$@"; do
+	if ((author_pending)); then
+		[[ -n $arg && $arg != -- ]] || abort '--author needs a value'
+		commit_flags+=("$arg")
+		author_pending=0
+		continue
+	fi
 	if ((past_dashes)); then
 		words+=("$arg")
 		continue
@@ -22,11 +29,16 @@ for arg in "$@"; do
 	case $arg in
 		-h | --help) show_usage "$synopsis" "${flag_help[@]}" ;;
 		--) past_dashes=1 ;;
+		--author)
+			commit_flags+=("$arg")
+			author_pending=1
+			;;
 		-*) commit_flags+=("$arg") ;;
 		*) words+=("$arg") ;;
 	esac
 done
 
+((!author_pending)) || abort '--author needs a value'
 ((${#words[@]})) || show_usage "$synopsis" "${flag_help[@]}"
 
 # Bash before 4.4 calls an empty "${array[@]}" unbound under set -u.

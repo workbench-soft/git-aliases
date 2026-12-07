@@ -133,6 +133,12 @@ comes from git, and the script doesn't print it.
 | `sr1`                 | Undo the last commit, and keep its changes staged                                                               |
 | `srmb`                | Soft reset to the merge base with the default branch, and keep the changes staged                               |
 
+### Specify a commit author
+
+`git c --author "Other Person <other@example.com>" message` passes the author
+value to Git. The `--author=...` form works too. Put `--` before a message
+that starts with a dash.
+
 ### Discarding local work safely
 
 Use git hr --help before a reset: help and invalid options change nothing.

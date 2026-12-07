@@ -65,6 +65,21 @@ git c '--author=Other Person <other@example.com>' by someone else >/dev/null 2>&
 expect_eq 'git c hands a flag to git commit' 'Other Person|by someone else' "$(git log -1 --format='%an|%s')"
 git reset -q --soft HEAD~1
 
+git c --author 'Other Person <other@example.com>' separate author >/dev/null 2>&1
+expect_eq 'git c keeps a separate author out of the message' 'Other Person|separate author' "$(git log -1 --format='%an|%s')"
+git reset -q --soft HEAD~1
+
+git c --author 'Other Person <other@example.com>' -- -leading dash >/dev/null 2>&1
+expect_eq 'git c preserves the delimiter after an author' 'Other Person|-leading dash' "$(git log -1 --format='%an|%s')"
+git reset -q --soft HEAD~1
+
+head_before=$(git rev-parse HEAD)
+expect_refusal 'git c refuses a missing author' '--author needs a value' git c message --author
+expect_refusal 'git c refuses the delimiter as author' '--author needs a value' git c --author -- message
+expect_refusal 'git c refuses an empty author' '--author needs a value' git c --author '' message
+expect_eq 'git c leaves HEAD unchanged on missing author' "$head_before" "$(git rev-parse HEAD)"
+expect_eq 'git c leaves the change staged' 'file.txt' "$(git diff --cached --name-only)"
+
 expect_in 'git last prints the last commit' 'fixed the file' "$(git last)"
 
 git sr1 >/dev/null 2>&1

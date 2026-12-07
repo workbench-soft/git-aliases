@@ -2,7 +2,6 @@
 
 ## Code
 
-- [ ] Fix `git c --author "X <x>" msg` putting the author into the message. The fix changes how `git c` reads flags. [app-audit]
 - [ ] Remove the personal email from old commits in this public repo. It needs a history rewrite. [app-audit]
 
 ## Other

@@ -106,6 +106,13 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Checks** A regression test MUST create a local `--detach` ref and verify refusal and unchanged HEAD.
 - **Docs** `README.md`, `docs/features.md` and `CHANGELOG.md`.
 
+### 2026-12-07 Commit with a separate author argument
+
+- **Why** `git c --author "Other Person <other@example.com>" message` treats the author as message text, despite the documented flag forwarding.
+- **Changes** `git c` MUST consume exactly one value after `--author` and forward both arguments unchanged. The `--author=...` form, ordinary message words and the `--` message delimiter MUST keep their behavior. A missing author value MUST stop before committing.
+- **Checks** Test separate and attached values, the message delimiter and missing values in scratch repositories.
+- **Docs** Update `README.md`, `docs/features.md`, `CHANGELOG.md` and the resolved TODO.
+
 ## Safe hard reset
 
 - Help and invalid flags MUST exit before Git runs.
