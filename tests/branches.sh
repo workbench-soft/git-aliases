@@ -33,6 +33,12 @@ git checkout -q main 2>/dev/null
 git co feature-x >/dev/null 2>&1
 expect_eq 'git co switches to a local branch' feature-x "$(git b)"
 
+# A plumbing-created local ref may start with a dash, but checkout reads it as a flag.
+git update-ref refs/heads/--detach HEAD
+expect_refusal 'git co refuses a dash-prefixed local branch' 'starts with a dash' git co --detach
+expect_eq 'refusal leaves the current branch checked out' feature-x "$(git b)"
+git update-ref -d refs/heads/--detach
+
 git clone -q "$tmp/origin.git" "$tmp/elsewhere"
 git -C "$tmp/elsewhere" checkout -q -b remote-only
 git -C "$tmp/elsewhere" commit -q --allow-empty -m 'made elsewhere'
