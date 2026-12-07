@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Safe checkout** `git co` rejects dash-prefixed branch names without changing HEAD.
+
 - **Safe reset** Preview staged and unstaged changes separately so an unstaged restoration cannot hide changes in the index.
 
 - **Staged commit checks** The pre-commit hook validates the Git index snapshot instead of the working copy, preserving unstaged edits and rejecting errors in the actual commit.

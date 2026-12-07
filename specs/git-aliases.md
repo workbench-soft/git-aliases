@@ -99,6 +99,13 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Checks** Regression tests MUST reject staged errors, accept valid staged content despite unstaged and untracked edits, preserve the index, and propagate lint failures through mise.
 - **Docs** Update `README.md`, `docs/features.md`, `CHANGELOG.md` and the resolved TODO.
 
+### 2026-12-07 Reject checkout option-like branch names
+
+- **Why** A local ref starting with a dash can be mistaken for a checkout option.
+- **Changes** `git co` MUST reject such names before checkout or fetch and leave HEAD unchanged. Help MUST retain its existing behavior.
+- **Checks** A regression test MUST create a local `--detach` ref and verify refusal and unchanged HEAD.
+- **Docs** `README.md`, `docs/features.md` and `CHANGELOG.md`.
+
 ## Safe hard reset
 
 - Help and invalid flags MUST exit before Git runs.
