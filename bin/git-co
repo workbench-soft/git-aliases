@@ -13,6 +13,7 @@ wanted=${1:-}
 case $wanted in
 	-h | --help | '') show_usage "$synopsis" "${flag_help[@]}" ;;
 esac
+need_plain_branch "$wanted"
 
 if git show-ref --verify --quiet "refs/heads/$wanted"; then
 	trace_run git checkout "$wanted"
