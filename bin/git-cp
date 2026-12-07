@@ -43,6 +43,8 @@ done
 
 ((${#words[@]})) || show_usage "$synopsis" "${flag_help[@]}"
 
+git symbolic-ref --quiet HEAD >/dev/null || abort 'detached HEAD, switch to a branch before commit and push'
+
 if ((stage_all)); then
 	trace_run git add -A
 fi
