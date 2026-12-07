@@ -25,3 +25,30 @@ git -C "$tmp/cp-unborn" remote add origin "$tmp/cp-empty.git"
 echo first >"$tmp/cp-unborn/file.txt"
 git -C "$tmp/cp-unborn" cp first commit >/dev/null 2>&1
 expect_eq 'git cp pushes an unborn branch after its first commit' "$(git -C "$tmp/cp-unborn" rev-parse HEAD)" "$(git -C "$tmp/cp-empty.git" rev-parse refs/heads/main)"
+
+# A missing or ambiguous push destination must not change local work.
+for kind in missing ambiguous; do
+	cp_repo="$tmp/cp-$kind"
+	git init -q "$cp_repo"
+	echo base >"$cp_repo/file.txt"
+	git -C "$cp_repo" add file.txt
+	git -C "$cp_repo" commit -qm base
+	if [[ $kind == ambiguous ]]; then
+		git -C "$cp_repo" remote add one "$tmp/one.git"
+		git -C "$cp_repo" remote add two "$tmp/two.git"
+		error='more than one to choose from'
+	else
+		error='no remote set up'
+	fi
+	echo staged >>"$cp_repo/file.txt"
+	git -C "$cp_repo" add file.txt
+	echo unstaged >>"$cp_repo/file.txt"
+	cp_head=$(git -C "$cp_repo" rev-parse HEAD)
+	cp_index=$(git -C "$cp_repo" write-tree)
+	cp_file=$(git -C "$cp_repo" hash-object file.txt)
+	expect_refusal "git cp refuses a $kind remote" "$error" git -C "$cp_repo" cp message
+	expect_refusal "git cp -s refuses a $kind remote" "$error" git -C "$cp_repo" cp -s message
+	expect_eq "git cp keeps HEAD with a $kind remote" "$cp_head" "$(git -C "$cp_repo" rev-parse HEAD)"
+	expect_eq "git cp keeps the index with a $kind remote" "$cp_index" "$(git -C "$cp_repo" write-tree)"
+	expect_eq "git cp keeps the worktree with a $kind remote" "$cp_file" "$(git -C "$cp_repo" hash-object file.txt)"
+done

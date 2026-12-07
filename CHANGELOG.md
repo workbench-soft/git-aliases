@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Safe commit and push** `git cp` checks the push destination before staging or committing when the branch has no upstream.
+
 - **Safe commit and push** `git cp` refuses a detached HEAD before staging or committing changes.
 
 - **Commit date** `git c --date` forwards a separate date value instead of adding it to the message.
