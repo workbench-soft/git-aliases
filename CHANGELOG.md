@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Commit date** `git c --date` forwards a separate date value instead of adding it to the message.
+
 - **Fresh rebase target** `git r` fetches the default branch even when a single-branch clone excludes it from its configured fetch refspec.
 
 - **Installer tests** Cover refusal, exact backups, accepted alias cleanup and idempotent zsh profile updates in isolated fixtures.

@@ -137,7 +137,8 @@ comes from git, and the script doesn't print it.
 
 `git c --author "Other Person <other@example.com>" message` passes the author
 value to Git. The `--author=...` form works too. Put `--` before a message
-that starts with a dash.
+that starts with a dash. A separate `--date` value or `--date=...` sets the
+commit author date without adding it to the message.
 
 ### Discarding local work safely
 

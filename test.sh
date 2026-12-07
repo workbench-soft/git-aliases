@@ -24,6 +24,8 @@ trap 'rm -rf "$tmp"' EXIT
 . "$repo/tests/setup.sh"
 # shellcheck source=tests/basics.sh
 . "$repo/tests/basics.sh"
+# shellcheck source=tests/commit-date.sh
+. "$repo/tests/commit-date.sh"
 # shellcheck source=tests/hard-reset.sh
 . "$repo/tests/hard-reset.sh"
 # shellcheck source=tests/branches.sh
