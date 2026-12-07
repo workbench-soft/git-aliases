@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Installer tests** Cover refusal, exact backups, accepted alias cleanup and idempotent zsh profile updates in isolated fixtures.
+
 - **Safe reset tests** Independently cover staged and unstaged list changes during confirmation, including preservation of HEAD, the index and worktree.
 
 - **Commit author** `git c --author` forwards a separate author value instead of adding it to the commit message.

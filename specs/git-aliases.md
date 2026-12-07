@@ -113,6 +113,11 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Checks** Test separate and attached values, the message delimiter and missing values in scratch repositories.
 - **Docs** Update `README.md`, `docs/features.md`, `CHANGELOG.md` and the resolved TODO.
 
+### Installer confirmation acceptance
+
+- **Checks** The Bash alias-cleanup and zsh-wrapper prompts MUST preserve the original files and create no backups on refusal. On acceptance, each existing file MUST have a byte-identical backup, unrelated configuration MUST survive, and rerunning the wrapper MUST leave the profile unchanged.
+- **Scope** These checks cover the optional prompts, not the separate global config linking step or PowerShell installer.
+
 ## Safe hard reset
 
 - Help and invalid flags MUST exit before Git runs.
