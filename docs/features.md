@@ -7,6 +7,7 @@ Short git aliases, ready for any machine.
 - **What it gives** short commands for common git work, such as `git co`, `git cp` and `git last`.
 - **Where** run `git a` to list each alias with what it does.
 - **Commit metadata** `git c` accepts separate or attached `--author` and `--date` values without adding them to the message.
+- **Safe commit and push** `git cp` refuses detached HEAD without staging or committing changes.
 - **Safe checkout** `git co` refuses dash-prefixed branch names before checkout.
 - **Remote branches** checkout, rebase and reset select the full remote-tracking reference when a tag shares its name. `git r` refreshes the default branch even when the configured fetch refspec excludes it.
 - **Limits** each alias starts bash, so it takes about 0.3 s on Windows.

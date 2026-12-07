@@ -132,6 +132,13 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Checks** Verify the author date, commit message, attached form, delimiter and refusal of missing values in a scratch repository.
 - **Docs** Update `README.md`, `docs/features.md` and `CHANGELOG.md`.
 
+### 2026-12-08 Refuse commit-and-push on detached HEAD
+
+- **Why** `git cp` stages and commits before its push fails on a detached HEAD, leaving an unexpected commit with no branch.
+- **Changes** `git cp` MUST refuse detached HEAD before staging or committing. Help, normal branches and unborn branches MUST retain their behavior.
+- **Checks** A scratch repository MUST verify unchanged HEAD, index and worktree on refusal and successful commit-and-push on a branch.
+- **Docs** Update `README.md`, `docs/features.md`, `docs/user-flows.md` and `CHANGELOG.md`.
+
 ## Safe hard reset
 
 - Help and invalid flags MUST exit before Git runs.

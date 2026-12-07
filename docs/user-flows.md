@@ -34,12 +34,15 @@ flowchart LR
 ## Commit and push
 
 1. The person runs `git cp <message>`.
-2. The alias stages all, commits, and pushes.
-3. A branch with no upstream gets one on this push.
+2. On a detached HEAD, it stops without staging or committing; switch to a branch and try again.
+3. Otherwise, the alias stages all, commits, and pushes.
+4. A branch with no upstream gets one on this push.
 
 ```mermaid
 flowchart LR
-  cp["git cp fix the parser"] --> add["git add -A"]
+  cp["git cp fix the parser"] --> branch{"on a branch?"}
+  branch -- no --> stop["stop without changes"]
+  branch -- yes --> add["git add -A"]
   add --> commit["git commit -m"]
   commit --> push{"upstream set?"}
   push -- yes --> p1["git push"]

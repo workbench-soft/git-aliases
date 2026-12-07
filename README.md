@@ -133,6 +133,9 @@ comes from git, and the script doesn't print it.
 | `sr1`                 | Undo the last commit, and keep its changes staged                                                               |
 | `srmb`                | Soft reset to the merge base with the default branch, and keep the changes staged                               |
 
+`git cp` needs a branch. On a detached HEAD it stops before staging or
+committing, so switching to a branch and trying again keeps the changes intact.
+
 ### Specify a commit author
 
 `git c --author "Other Person <other@example.com>" message` passes the author

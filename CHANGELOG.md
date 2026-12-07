@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Safe commit and push** `git cp` refuses a detached HEAD before staging or committing changes.
+
 - **Commit date** `git c --date` forwards a separate date value instead of adding it to the message.
 
 - **Fresh rebase target** `git r` fetches the default branch even when a single-branch clone excludes it from its configured fetch refspec.
