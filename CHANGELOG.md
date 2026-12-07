@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fresh rebase target** `git r` fetches the default branch even when a single-branch clone excludes it from its configured fetch refspec.
+
 - **Installer tests** Cover refusal, exact backups, accepted alias cleanup and idempotent zsh profile updates in isolated fixtures.
 
 - **Safe reset tests** Independently cover staged and unstaged list changes during confirmation, including preservation of HEAD, the index and worktree.
