@@ -120,3 +120,4 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - --dry-run MUST make no changes. --force MAY skip the question for deliberate automation, with the same preview.
 - The command MUST name the worktree, keep HEAD unchanged and explain that discarded content has no command-level undo.
 - The preview MUST distinguish staged changes from unstaged changes, even when they cancel each other out relative to HEAD. A change in either list before reset MUST cancel the operation.
+- Acceptance tests MUST independently change the staged, unstaged and untracked lists after the preview and verify refusal before reset or cleanup. They MUST preserve HEAD and the affected index and worktree content.
