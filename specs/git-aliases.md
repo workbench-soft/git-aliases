@@ -105,3 +105,4 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - The default hard reset MUST preview tracked and untracked changes and ask in the terminal; without a terminal it MUST cancel.
 - --dry-run MUST make no changes. --force MAY skip the question for deliberate automation, with the same preview.
 - The command MUST name the worktree, keep HEAD unchanged and explain that discarded content has no command-level undo.
+- The preview MUST distinguish staged changes from unstaged changes, even when they cancel each other out relative to HEAD. A change in either list before reset MUST cancel the operation.
