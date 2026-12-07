@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Safe reset tests** Independently cover staged and unstaged list changes during confirmation, including preservation of HEAD, the index and worktree.
+
 - **Commit author** `git c --author` forwards a separate author value instead of adding it to the commit message.
 
 - **Safe checkout** `git co` rejects dash-prefixed branch names without changing HEAD.
