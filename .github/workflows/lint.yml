@@ -15,6 +15,7 @@ concurrency:
 # A PR from a fork gets a read-only token.
 permissions:
   contents: read
+  actions: read
 
 # Without this, steps on Windows run in PowerShell.
 defaults:
@@ -36,6 +37,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         # The checks need no push, so the token stays out of .git/config while repo scripts run.
         with:
+          fetch-depth: 0
           persist-credentials: false
       # mise.toml pins shellcheck, shfmt and oxfmt, so CI lints with the local versions.
       - name: Install shfmt, shellcheck and oxfmt
@@ -45,6 +47,8 @@ jobs:
           version: 2026.10.25
           # v1 held a Windows oxfmt install without its tinypool package.
           cache_key_prefix: mise-v2
+      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
+        if: runner.os == 'Linux'
       - run: ./lint.sh
       - run: oxfmt --check
       - run: markdownlint-cli2
