@@ -125,6 +125,13 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Checks** A scratch single-branch clone MUST rebase onto a newer default-branch commit without widening its configured fetch refspec.
 - **Docs** Update `README.md`, `docs/features.md` and `CHANGELOG.md`.
 
+### 2026-12-08 Commit with a separate date argument
+
+- **Why** `git c --date <date> message` loses the date value when collecting message words.
+- **Changes** `git c` MUST forward a separate `--date` value to Git, just as it does for `--author`. Attached values and the `--` message delimiter MUST remain supported. Missing values MUST stop before committing.
+- **Checks** Verify the author date, commit message, attached form, delimiter and refusal of missing values in a scratch repository.
+- **Docs** Update `README.md`, `docs/features.md` and `CHANGELOG.md`.
+
 ## Safe hard reset
 
 - Help and invalid flags MUST exit before Git runs.
