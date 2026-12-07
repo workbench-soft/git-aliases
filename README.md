@@ -181,6 +181,8 @@ default branch comes from `<remote>/HEAD`, then `master`, then `main`. When
 `<remote>/HEAD` is missing, run `git remote set-head origin --auto`.
 The checkout, rebase and reset aliases use full remote-tracking refs so a tag
 such as `origin/main` cannot stand in for the branch.
+`git co` refuses branch names beginning with a dash rather than passing them
+as checkout options.
 
 ## Adding or changing an alias
 
