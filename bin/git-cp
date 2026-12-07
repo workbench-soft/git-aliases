@@ -45,6 +45,12 @@ done
 
 git symbolic-ref --quiet HEAD >/dev/null || abort 'detached HEAD, switch to a branch before commit and push'
 
+# Resolve a missing upstream before touching the index or making a commit.
+remote=''
+if ! git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
+	remote=$(pick_remote)
+fi
+
 if ((stage_all)); then
 	trace_run git add -A
 fi
@@ -56,10 +62,8 @@ else
 fi
 
 # A branch without an upstream gets one on this push.
-if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
+if [[ -z $remote ]]; then
 	trace_run git push ${push_flags[@]+"${push_flags[@]}"}
 else
-	# A failed pick ends the script only from an assignment, so it comes first.
-	remote=$(pick_remote)
 	trace_run git push ${push_flags[@]+"${push_flags[@]}"} -u "$remote" HEAD
 fi

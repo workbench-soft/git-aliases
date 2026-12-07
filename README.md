@@ -135,6 +135,8 @@ comes from git, and the script doesn't print it.
 
 `git cp` needs a branch. On a detached HEAD it stops before staging or
 committing, so switching to a branch and trying again keeps the changes intact.
+If the branch has no upstream, `git cp` also checks that it can select a remote
+before staging or committing. Add a remote or configure an upstream and retry.
 
 ### Specify a commit author
 

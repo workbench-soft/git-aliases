@@ -35,18 +35,21 @@ flowchart LR
 
 1. The person runs `git cp <message>`.
 2. On a detached HEAD, it stops without staging or committing; switch to a branch and try again.
-3. Otherwise, the alias stages all, commits, and pushes.
-4. A branch with no upstream gets one on this push.
+3. Without an upstream, it checks that a remote can be selected. If not, it stops without changes.
+4. Otherwise, the alias stages all, commits, and pushes.
+5. A branch with no upstream gets one on this push.
 
 ```mermaid
 flowchart LR
   cp["git cp fix the parser"] --> branch{"on a branch?"}
   branch -- no --> stop["stop without changes"]
-  branch -- yes --> add["git add -A"]
+  branch -- yes --> destination{"upstream or selectable remote?"}
+  destination -- no --> stop
+  destination -- yes --> add["git add -A"]
   add --> commit["git commit -m"]
   commit --> push{"upstream set?"}
   push -- yes --> p1["git push"]
-  push -- no --> p2["git push -u origin HEAD"]
+  push -- no --> p2["git push -u remote HEAD"]
 ```
 
 ## Switch to a branch in another worktree
