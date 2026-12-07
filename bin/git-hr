@@ -74,9 +74,9 @@ if [[ $mode == confirm ]] && ! ask_yes 'Discard these changes and remove these f
 	abort 'cancelled; nothing changed. Use --dry-run to review or --force for deliberate automation'
 fi
 if [[ $(git rev-parse HEAD) != "$head" ||
-	$(git diff --cached --name-status HEAD --) != "$staged" ||
-	$(git diff --name-status --) != "$unstaged" ||
-	$(git clean -nd) != "$untracked" ]]; then
+$(git diff --cached --name-status HEAD --) != "$staged" ||
+$(git diff --name-status --) != "$unstaged" ||
+$(git clean -nd) != "$untracked" ]]; then
 	abort 'the affected files changed after the preview; review them again with git hr'
 fi
 
