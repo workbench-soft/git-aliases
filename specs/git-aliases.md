@@ -139,6 +139,13 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Checks** A scratch repository MUST verify unchanged HEAD, index and worktree on refusal and successful commit-and-push on a branch.
 - **Docs** Update `README.md`, `docs/features.md`, `docs/user-flows.md` and `CHANGELOG.md`.
 
+### 2026-12-07 Check the push destination before committing
+
+- **Why** Without an upstream or a selectable remote, `git cp` can change HEAD and the index before reporting that it cannot push.
+- **Changes** Resolve a missing upstream's remote before staging or committing. Refuse missing or ambiguous remotes without changing HEAD, the index or the worktree. Preserve normal upstream and first-push behavior.
+- **Checks** Exercise missing and ambiguous remotes with staged and unstaged changes, and verify the normal first and subsequent pushes.
+- **Docs** Update `README.md`, `docs/features.md`, `docs/user-flows.md` and `CHANGELOG.md`.
+
 ## Safe hard reset
 
 - Help and invalid flags MUST exit before Git runs.
