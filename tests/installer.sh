@@ -24,6 +24,51 @@ install_out=$(
 expect_in 'install.sh offers to remove an alias ~/.gitconfig sets itself' 'asked: Remove the [alias] section' "$install_out"
 expect_in 'a second install.sh run keeps one include.path' 'include.path count: 1' "$install_out"
 
+# Exercise both answers against disposable config and profile files.
+acceptance_out=$(
+	export GIT_CONFIG_GLOBAL="$install_home/acceptance.gitconfig"
+	# shellcheck source=/dev/null
+	. "$repo/install.sh"
+	user_gitconfig=$GIT_CONFIG_GLOBAL
+	zshrc="$install_home/acceptance.zshrc"
+	printf '[alias]\n\tco = checkout\n[user]\n\tname = Keep Me\n' >"$user_gitconfig"
+	printf '# existing profile\n' >"$zshrc"
+	cp "$user_gitconfig" "$user_gitconfig.before"
+	cp "$zshrc" "$zshrc.before"
+	shopt -s nullglob
+	# shellcheck disable=SC2329
+	ask_yes() { return 1; }
+	offer_alias_cleanup >/dev/null
+	offer_zsh_wrapper >/dev/null
+	cmp -s "$user_gitconfig" "$user_gitconfig.before" && echo 'declined config unchanged'
+	cmp -s "$zshrc" "$zshrc.before" && echo 'declined profile unchanged'
+	set -- "$user_gitconfig".bak.* "$zshrc".bak.*
+	printf 'declined backups: %s\n' "$#"
+	# shellcheck disable=SC2329
+	ask_yes() { return 0; }
+	offer_alias_cleanup >/dev/null
+	offer_zsh_wrapper >/dev/null
+	set -- "$user_gitconfig".bak.*
+	[[ $# == 1 ]] && cmp -s "$1" "$user_gitconfig.before" && echo 'config backup exact'
+	set -- "$zshrc".bak.*
+	[[ $# == 1 ]] && cmp -s "$1" "$zshrc.before" && echo 'profile backup exact'
+	if ! git config --global --get alias.co >/dev/null; then echo 'alias removed'; fi
+	printf 'preserved user: %s\n' "$(git config --global --get user.name)"
+	grep -qxF "$zsh_line" "$zshrc" && echo 'wrapper installed'
+	cp "$zshrc" "$zshrc.after"
+	offer_zsh_wrapper >/dev/null
+	cmp -s "$zshrc" "$zshrc.after" && echo 'profile rerun unchanged'
+)
+expect_in 'declining cleanup preserves config' 'declined config unchanged' "$acceptance_out"
+expect_in 'declining wrapper preserves profile' 'declined profile unchanged' "$acceptance_out"
+expect_in 'declining creates no backups' 'declined backups: 0' "$acceptance_out"
+expect_in 'cleanup saves the original config' 'config backup exact' "$acceptance_out"
+expect_in 'wrapper saves the original profile' 'profile backup exact' "$acceptance_out"
+expect_in 'accepting cleanup removes the alias' 'alias removed' "$acceptance_out"
+expect_in 'cleanup preserves unrelated config' 'preserved user: Keep Me' "$acceptance_out"
+expect_in 'accepting wrapper installs the source line' 'wrapper installed' "$acceptance_out"
+expect_in 'rerunning wrapper preserves profile' 'profile rerun unchanged' "$acceptance_out"
+
 # git 2.35 lacks `git worktree list -z`, which git db and git dbm read.
 old_git_out=$(
 	# shellcheck source=/dev/null
