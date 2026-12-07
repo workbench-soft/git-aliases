@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Safe reset** Preview staged and unstaged changes separately so an unstaged restoration cannot hide changes in the index.
+
 - **Staged commit checks** The pre-commit hook validates the Git index snapshot instead of the working copy, preserving unstaged edits and rejecting errors in the actual commit.
 
 - **Unambiguous remote branches** `git co`, `git r`, `git master` and `git srmb` select the actual remote-tracking branch even when a tag has the same name. Checkout, rebase and reset use the intended revision.

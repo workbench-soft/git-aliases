@@ -11,6 +11,13 @@ Short git aliases, ready for any machine.
 
 Spec: [git-aliases](../specs/git-aliases.md).
 
+## Preview a hard reset
+
+- **What it gives** `git hr` shows staged and unstaged changes separately, including changes hidden by an unstaged restoration to HEAD, and lists untracked files before asking.
+- **Limits** `--dry-run` changes nothing. `--force` deliberately skips confirmation.
+
+Spec: [git-aliases](../specs/git-aliases.md).
+
 ## Reset to the default branch
 
 - **What it gives** `git master` (also `git m`, `git main`) fetches and hard resets to the default branch of the remote.
