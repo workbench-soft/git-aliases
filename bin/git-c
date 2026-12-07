@@ -38,7 +38,7 @@ for arg in "$@"; do
 	esac
 done
 
-((!author_pending)) || abort '--author needs a value'
+((! author_pending)) || abort '--author needs a value'
 ((${#words[@]})) || show_usage "$synopsis" "${flag_help[@]}"
 
 # Bash before 4.4 calls an empty "${array[@]}" unbound under set -u.
