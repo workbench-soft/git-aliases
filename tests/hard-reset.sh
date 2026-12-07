@@ -63,3 +63,15 @@ expect_eq 'explicit apply removes untracked files' no "$(exists "$hr_repo/untrac
 expect_eq 'explicit apply keeps ignored files' keep "$(<"$hr_repo/ignored.cache")"
 expect_eq 'explicit apply keeps the commit' "$hr_head" "$(git -C "$hr_repo" rev-parse HEAD)"
 expect_in 'a clean worktree has a clear outcome' 'Nothing to discard' "$(git -C "$hr_repo" hr)"
+
+# An unstaged restoration to HEAD must not hide the staged modification.
+printf 'hidden staged edit\n' >"$hr_repo/tracked.txt"
+git -C "$hr_repo" add tracked.txt
+printf 'original\n' >"$hr_repo/tracked.txt"
+out=$(git -C "$hr_repo" hr --dry-run)
+expect_in 'preview exposes hidden staged edits' $'Staged changes to discard:\nM\ttracked.txt' "$out"
+expect_in 'preview exposes the unstaged restoration' $'Unstaged changes to discard:\nM\ttracked.txt' "$out"
+expect_eq 'preview preserves hidden staged content' 'hidden staged edit' "$(git -C "$hr_repo" show :tracked.txt)"
+git -C "$hr_repo" hr --force >/dev/null 2>&1
+expect_eq 'explicit apply clears hidden staged changes' '' "$(git -C "$hr_repo" diff --cached --name-only)"
+expect_eq 'explicit apply preserves HEAD text' original "$(<"$hr_repo/tracked.txt")"

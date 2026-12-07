@@ -136,7 +136,7 @@ comes from git, and the script doesn't print it.
 ### Discarding local work safely
 
 Use git hr --help before a reset: help and invalid options change nothing.
-Run git hr --dry-run to see the worktree, tracked changes and untracked
+Run git hr --dry-run to see the worktree, staged and unstaged changes and untracked
 files/folders affected. Plain git hr shows the same preview and asks in the
 terminal. Declining, or running without a terminal, keeps the work unchanged.
 

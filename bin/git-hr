@@ -54,14 +54,16 @@ root=$(git rev-parse --show-toplevel 2>/dev/null) || abort 'not in a working tre
 cd "$root"
 head=$(git rev-parse --verify HEAD 2>/dev/null) || abort 'no commit to reset to; inspect git status and commit first'
 
-tracked=$(git diff --name-status HEAD --)
+staged=$(git diff --cached --name-status HEAD --)
+unstaged=$(git diff --name-status --)
 untracked=$(git clean -nd)
 printf 'Worktree: %s\n' "$root"
-if [[ -z $tracked && -z $untracked ]]; then
+if [[ -z $staged && -z $unstaged && -z $untracked ]]; then
 	echo 'Nothing to discard or remove.'
 	exit 0
 fi
-printf '\nTracked changes to discard:\n%s\n' "${tracked:-  none}"
+printf '\nStaged changes to discard:\n%s\n' "${staged:-  none}"
+printf '\nUnstaged changes to discard:\n%s\n' "${unstaged:-  none}"
 printf '\nUntracked files/folders to remove:\n%s\n' "${untracked:-  none}"
 echo 'Untracked paths blocking a tracked file may also be overwritten. Commit or copy anything you need.'
 if [[ $mode == preview ]]; then
@@ -71,7 +73,10 @@ fi
 if [[ $mode == confirm ]] && ! ask_yes 'Discard these changes and remove these files? There is no undo'; then
 	abort 'cancelled; nothing changed. Use --dry-run to review or --force for deliberate automation'
 fi
-if [[ $(git rev-parse HEAD) != "$head" || $(git diff --name-status HEAD --) != "$tracked" || $(git clean -nd) != "$untracked" ]]; then
+if [[ $(git rev-parse HEAD) != "$head" ||
+	$(git diff --cached --name-status HEAD --) != "$staged" ||
+	$(git diff --name-status --) != "$unstaged" ||
+	$(git clean -nd) != "$untracked" ]]; then
 	abort 'the affected files changed after the preview; review them again with git hr'
 fi
 
