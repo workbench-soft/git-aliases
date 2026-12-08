@@ -3,6 +3,14 @@
 # --- the PowerShell function ------------------------------------------------
 
 if [[ $on_windows == yes ]] && command -v powershell >/dev/null 2>&1; then
+	ps_installer=$(cygpath -w "$repo/tests/installer.ps1")
+	ps_scratch=$(cygpath -w "$tmp/ps-installer")
+	ps_acceptance=$(powershell -NoProfile -ExecutionPolicy Bypass -File "$ps_installer" -Scratch "$ps_scratch" 2>&1) || {
+		printf '%s\n' "$ps_acceptance" >&2
+		exit 1
+	}
+	expect_in 'Windows installer preserves the selected config and backup' 'installer cleanup acceptance passed' "$ps_acceptance"
+
 	ps1_wrapper=$(cygpath -w "$repo/shell/git-sb.ps1")
 	# The function wraps every git call, so a pipe into git has to reach git.
 	ps_out=$(powershell -NoProfile -Command ". '$ps1_wrapper'; \$direct = 'piped' | git.exe hash-object --stdin; \$wrapped = 'piped' | git hash-object --stdin; \"\$direct \$wrapped\"")
