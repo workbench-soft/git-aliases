@@ -20,7 +20,8 @@ Both installers do these steps:
 
 - **Git config** set `gitaliases.dir` and `include.path` in `~/.gitconfig`.
 - **Old aliases** offer to remove an `[alias]` section from `~/.gitconfig`.
-  Aliases there beat the ones from the repo.
+  Aliases there beat the ones from the repo. If `GIT_CONFIG_GLOBAL` names another
+  file, both installers inspect, name and back up that file instead.
 - **`git sb`** offer to load a shell function so `git sb` can change folder.
   [The reason](#why-git-sb-needs-a-shell-function).
 - **Hooks** set `core.hooksPath` to [hooks/](hooks), so each commit here runs
