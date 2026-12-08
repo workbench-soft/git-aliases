@@ -67,3 +67,9 @@ with CRLF endings. Bash then stops on `set -euo pipefail\r`.
 
 - `README.md` install, `git sb`, checks, uninstall.
 - `CHANGELOG.md`.
+
+### 2026-12-08 Respect the selected global Git config
+
+- **Why** when `GIT_CONFIG_GLOBAL` selects another file, alias cleanup can inspect or back up the wrong config before Git edits the selected one.
+- **Changes** both installers MUST use a nonempty `GIT_CONFIG_GLOBAL` for the optional alias cleanup and its backup, and name the selected file in the confirmation. Refusal MUST leave both files unchanged and create no backup. Acceptance MUST back up the selected file byte for byte, remove its aliases, and preserve unrelated configuration and the ordinary home config.
+- **Checks** the isolated Bash acceptance fixture MUST exercise the actual selected config without overriding the installer's resolved path. Windows execution remains a platform-specific acceptance check.
