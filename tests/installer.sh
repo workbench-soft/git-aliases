@@ -11,6 +11,8 @@ fi
 printf '[alias]\n\tco = checkout\n' >"$install_home/.gitconfig"
 install_out=$(
 	export GIT_CONFIG_GLOBAL="$install_home/.gitconfig"
+	export HOME="$install_home/first-home"
+	mkdir -p "$HOME"
 	# shellcheck source=/dev/null  # its repo and index stay inside this subshell
 	. "$repo/install.sh"
 	# shellcheck disable=SC2329  # offer_alias_cleanup calls it
@@ -20,7 +22,7 @@ install_out=$(
 	link_aliases >/dev/null
 	printf 'include.path count: %s\n' "$(git config --global --get-all include.path | grep -c .)"
 )
-expect_in 'install.sh offers to remove an alias ~/.gitconfig sets itself' 'asked: Remove the [alias] section' "$install_out"
+expect_in 'install.sh names the selected config in the prompt' "asked: Remove the [alias] section from $install_home/.gitconfig?" "$install_out"
 expect_in 'a second install.sh run keeps one include.path' 'include.path count: 1' "$install_out"
 
 # Exercise both answers against disposable config and profile files.
