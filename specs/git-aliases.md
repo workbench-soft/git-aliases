@@ -146,6 +146,12 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Checks** Exercise missing and ambiguous remotes with staged and unstaged changes, and verify the normal first and subsequent pushes.
 - **Docs** Update `README.md`, `docs/features.md`, `docs/user-flows.md` and `CHANGELOG.md`.
 
+### 2026-12-08 Respect the selected global Git config
+
+- **Why** when `GIT_CONFIG_GLOBAL` selects another file, alias cleanup can inspect or back up the wrong config before Git edits the selected one.
+- **Changes** both installers MUST use a nonempty `GIT_CONFIG_GLOBAL` for the optional alias cleanup and its backup, and name the selected file in the confirmation. Refusal MUST leave both files unchanged and create no backup. Acceptance MUST back up the selected file byte for byte, remove its aliases, and preserve unrelated configuration and the ordinary home config.
+- **Checks** the isolated Bash acceptance fixture MUST exercise the actual selected config without overriding the installer's resolved path. Windows execution remains a platform-specific acceptance check.
+
 ## Safe hard reset
 
 - Help and invalid flags MUST exit before Git runs.
@@ -154,9 +160,3 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - The command MUST name the worktree, keep HEAD unchanged and explain that discarded content has no command-level undo.
 - The preview MUST distinguish staged changes from unstaged changes, even when they cancel each other out relative to HEAD. A change in either list before reset MUST cancel the operation.
 - Acceptance tests MUST independently change the staged, unstaged and untracked lists after the preview and verify refusal before reset or cleanup. They MUST preserve HEAD and the affected index and worktree content.
-
-### 2026-12-08 Respect the selected global Git config
-
-- **Why** when `GIT_CONFIG_GLOBAL` selects another file, alias cleanup can inspect or back up the wrong config before Git edits the selected one.
-- **Changes** both installers MUST use a nonempty `GIT_CONFIG_GLOBAL` for the optional alias cleanup and its backup, and name the selected file in the confirmation. Refusal MUST leave both files unchanged and create no backup. Acceptance MUST back up the selected file byte for byte, remove its aliases, and preserve unrelated configuration and the ordinary home config.
-- **Checks** the isolated Bash acceptance fixture MUST exercise the actual selected config without overriding the installer's resolved path. Windows execution remains a platform-specific acceptance check.

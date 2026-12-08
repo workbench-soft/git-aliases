@@ -9,7 +9,7 @@ $repo = $PSScriptRoot -replace '\\', '/'
 $index = "$repo/aliases.gitconfig"
 # Git reads HOME when it is set, and the user profile folder when it isn't.
 $gitHome = if ($env:HOME) { $env:HOME } else { $HOME }
-$userGitconfig = Join-Path $gitHome '.gitconfig'
+$userGitconfig = if ($env:GIT_CONFIG_GLOBAL) { $env:GIT_CONFIG_GLOBAL } else { Join-Path $gitHome '.gitconfig' }
 $profileFile = $PROFILE.CurrentUserCurrentHost
 $profileLine = ". `"$PSScriptRoot\shell\git-sb.ps1`""
 
@@ -48,9 +48,9 @@ function Remove-ClashingAliases {
 	$clashes = @($ours | Where-Object { $theirs -contains $_ } | Sort-Object -Unique)
 	if ($clashes.Count -eq 0) { return }
 
-	Write-Host 'Your ~/.gitconfig defines these aliases itself, so they would shadow the repo:'
+	Write-Host "Your $userGitconfig defines these aliases itself, so they would shadow the repo:"
 	foreach ($name in $clashes) { Write-Host "  $name" }
-	if (Confirm-Step 'Remove the [alias] section from ~/.gitconfig?') {
+	if (Confirm-Step "Remove the [alias] section from $userGitconfig?") {
 		Save-Copy $userGitconfig
 		git config --global --remove-section alias
 		Write-Host '  removed'

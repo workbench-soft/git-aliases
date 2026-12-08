@@ -48,6 +48,7 @@ Spec: [delete-branches-and-worktrees](../specs/delete-branches-and-worktrees.md)
 
 - **What it gives** sets up git config and asks before each change. A second run is safe.
 - **Where** `install.sh` on macOS and Linux, `install.ps1` on Windows.
+- **Alias cleanup** when `GIT_CONFIG_GLOBAL` selects a config, both installers name it and back it up before removing its aliases.
 - **Limits** with no terminal, each question gets a no.
 
 Spec: [git-aliases](../specs/git-aliases.md), [windows-setup](../specs/windows-setup.md).

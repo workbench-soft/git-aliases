@@ -10,7 +10,7 @@ repo=$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && { pwd -W 2>/dev/null || pwd; }
 # shellcheck source=bin/_shared.sh
 . "$repo/bin/_shared.sh"
 index="$repo/aliases.gitconfig"
-user_gitconfig="$HOME/.gitconfig"
+user_gitconfig="${GIT_CONFIG_GLOBAL:-$HOME/.gitconfig}"
 zshrc="$HOME/.zshrc"
 zsh_line="source \"$repo/shell/git-sb.zsh\""
 
@@ -58,11 +58,11 @@ offer_alias_cleanup() {
 	clashes=$(comm -12 <(printf '%s\n' "$ours") <(printf '%s\n' "$theirs") || true)
 	[[ -n $clashes ]] || return 0
 
-	echo 'Your ~/.gitconfig defines these aliases itself, so they would shadow the repo:'
+	printf 'Your %s defines these aliases itself, so they would shadow the repo:\n' "$user_gitconfig"
 	while IFS= read -r alias_name; do
 		echo "  $alias_name"
 	done <<<"$clashes"
-	if ask_yes 'Remove the [alias] section from ~/.gitconfig?'; then
+	if ask_yes "Remove the [alias] section from $user_gitconfig?"; then
 		keep_copy "$user_gitconfig"
 		git config --global --remove-section alias
 		echo '  removed'

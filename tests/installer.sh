@@ -13,7 +13,6 @@ install_out=$(
 	export GIT_CONFIG_GLOBAL="$install_home/.gitconfig"
 	# shellcheck source=/dev/null  # its repo and index stay inside this subshell
 	. "$repo/install.sh"
-	user_gitconfig="$install_home/.gitconfig"
 	# shellcheck disable=SC2329  # offer_alias_cleanup calls it
 	ask_yes() { printf 'asked: %s\n' "$*"; }
 	offer_alias_cleanup
@@ -27,29 +26,34 @@ expect_in 'a second install.sh run keeps one include.path' 'include.path count: 
 # Exercise both answers against disposable config and profile files.
 acceptance_out=$(
 	export GIT_CONFIG_GLOBAL="$install_home/acceptance.gitconfig"
+	export HOME="$install_home/ordinary-home"
+	mkdir -p "$HOME"
+	printf '[user]\n\tname = Ordinary Home\n' >"$HOME/.gitconfig"
+	cp "$HOME/.gitconfig" "$HOME/.gitconfig.before"
 	# shellcheck source=/dev/null
 	. "$repo/install.sh"
-	user_gitconfig=$GIT_CONFIG_GLOBAL
 	zshrc="$install_home/acceptance.zshrc"
-	printf '[alias]\n\tco = checkout\n[user]\n\tname = Keep Me\n' >"$user_gitconfig"
+	printf '[alias]\n\tco = checkout\n[user]\n\tname = Keep Me\n' >"$GIT_CONFIG_GLOBAL"
 	printf '# existing profile\n' >"$zshrc"
-	cp "$user_gitconfig" "$user_gitconfig.before"
+	cp "$GIT_CONFIG_GLOBAL" "$GIT_CONFIG_GLOBAL.before"
 	cp "$zshrc" "$zshrc.before"
 	shopt -s nullglob
 	# shellcheck disable=SC2329
 	ask_yes() { return 1; }
 	offer_alias_cleanup >/dev/null
 	offer_zsh_wrapper >/dev/null
-	cmp -s "$user_gitconfig" "$user_gitconfig.before" && echo 'declined config unchanged'
+	cmp -s "$GIT_CONFIG_GLOBAL" "$GIT_CONFIG_GLOBAL.before" && echo 'declined config unchanged'
 	cmp -s "$zshrc" "$zshrc.before" && echo 'declined profile unchanged'
-	set -- "$user_gitconfig".bak.* "$zshrc".bak.*
+	set -- "$GIT_CONFIG_GLOBAL".bak.* "$HOME/.gitconfig".bak.* "$zshrc".bak.*
 	printf 'declined backups: %s\n' "$#"
 	# shellcheck disable=SC2329
 	ask_yes() { return 0; }
 	offer_alias_cleanup >/dev/null
 	offer_zsh_wrapper >/dev/null
-	set -- "$user_gitconfig".bak.*
-	[[ $# == 1 ]] && cmp -s "$1" "$user_gitconfig.before" && echo 'config backup exact'
+	set -- "$GIT_CONFIG_GLOBAL".bak.*
+	[[ $# == 1 ]] && cmp -s "$1" "$GIT_CONFIG_GLOBAL.before" && echo 'config backup exact'
+	set -- "$HOME/.gitconfig".bak.*
+	[[ $# == 0 ]] && cmp -s "$HOME/.gitconfig" "$HOME/.gitconfig.before" && echo 'ordinary home untouched'
 	set -- "$zshrc".bak.*
 	[[ $# == 1 ]] && cmp -s "$1" "$zshrc.before" && echo 'profile backup exact'
 	if ! git config --global --get alias.co >/dev/null; then echo 'alias removed'; fi
@@ -62,7 +66,8 @@ acceptance_out=$(
 expect_in 'declining cleanup preserves config' 'declined config unchanged' "$acceptance_out"
 expect_in 'declining wrapper preserves profile' 'declined profile unchanged' "$acceptance_out"
 expect_in 'declining creates no backups' 'declined backups: 0' "$acceptance_out"
-expect_in 'cleanup saves the original config' 'config backup exact' "$acceptance_out"
+expect_in 'cleanup saves the selected config' 'config backup exact' "$acceptance_out"
+expect_in 'cleanup leaves the ordinary home config and its backups alone' 'ordinary home untouched' "$acceptance_out"
 expect_in 'wrapper saves the original profile' 'profile backup exact' "$acceptance_out"
 expect_in 'accepting cleanup removes the alias' 'alias removed' "$acceptance_out"
 expect_in 'cleanup preserves unrelated config' 'preserved user: Keep Me' "$acceptance_out"
