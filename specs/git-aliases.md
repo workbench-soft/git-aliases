@@ -160,3 +160,9 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - The command MUST name the worktree, keep HEAD unchanged and explain that discarded content has no command-level undo.
 - The preview MUST distinguish staged changes from unstaged changes, even when they cancel each other out relative to HEAD. A change in either list before reset MUST cancel the operation.
 - Acceptance tests MUST independently change the staged, unstaged and untracked lists after the preview and verify refusal before reset or cleanup. They MUST preserve HEAD and the affected index and worktree content.
+
+## Branch picker text contrast
+
+- `git sb` MUST display worktree paths and the current-worktree label without hard-coded ANSI foreground colours, respecting the user's fzf palette.
+- The picker MUST retain textual worktree identification and cancel without switching branches.
+- A regression test MUST capture the picker input with a forced shared palette and verify that no ANSI escapes appear.
