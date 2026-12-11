@@ -177,6 +177,8 @@ discarded files.
 `db` and `dbm` label each entry `[branch]` or `[worktree]`. A worktree entry
 shows its folder. `db` also offers detached worktrees, which have no branch.
 `dbm` lists only branches whose upstream was deleted.
+The `db` picker shows its keyboard controls: Tab to select multiple entries,
+Enter to delete the selected entries and Esc to cancel without deleting them.
 
 - **Cleanup** git deletes the worktree folder and its metadata, then the
   branch. The branch takes its reflog and config with it. A dev server that

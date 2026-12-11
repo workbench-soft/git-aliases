@@ -7,6 +7,8 @@ A deleted branch used to leave its worktree folder on disk. The delete aliases n
 ## User flows
 
 - **Delete a branch** `git db` removes the branch and its worktree.
+- **Cancel the picker** the header names Esc as the cancel key; cancellation
+  leaves branches and worktree folders unchanged.
 - **Worktree with changes** the alias removes the clean entries first, then asks about each one with changes.
 
 ## How it works: modules, files, data
