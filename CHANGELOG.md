@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Windows cleanup accessibility** Document keyboard activation and a direct repository path without bypassing confirmation.
+
 - **Windows installer tests** Exercise the selected global config, refusal, exact backup, accepted cleanup and rerun through the PowerShell installer functions in disposable files.
 
 - **Installer backup** Respect `GIT_CONFIG_GLOBAL` in both installers when asking about and backing up clashing aliases.
