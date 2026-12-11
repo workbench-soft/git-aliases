@@ -63,13 +63,23 @@ git clone git@github.com:workbench-soft/git-aliases.git "$HOME\.git-aliases"; po
 
 ### Windows cleanup launcher
 
-Double-click `Clean up worktrees.lnk` in this clone, or double-click
+In File Explorer, select `Clean up worktrees.lnk` in this clone and press Enter
+(or double-click it). You can also open
 [cleanup-worktrees.cmd](cleanup-worktrees.cmd) directly. The installer and the
 first launcher run create the local shortcut with a custom Git cleanup icon.
 Run the launcher again to recreate the shortcut after moving the clone.
 
-Choose a Git repository in the folder picker (or drag its folder onto
-`cleanup-worktrees.cmd`). The launcher runs this clone's `git dbm` in that
+Choose a Git repository in the folder picker with the keyboard or mouse.
+You can also drag its folder onto `cleanup-worktrees.cmd`.
+
+To skip the folder picker, run the launcher from PowerShell with the repository
+path (replace the example paths with your own):
+
+```powershell
+& 'C:\path\to\git-aliases\cleanup-worktrees.ps1' -Repository 'C:\path\to\repo'
+```
+
+This still runs the interactive cleanup and confirmation prompts. The launcher runs this clone's `git dbm` in that
 repository and keeps its confirmation prompts and output visible.
 A deleted upstream is not proof of a merged PR; review the candidates before
 confirming deletion.

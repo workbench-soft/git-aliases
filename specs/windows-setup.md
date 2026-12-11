@@ -73,3 +73,10 @@ with CRLF endings. Bash then stops on `set -euo pipefail\r`.
 - **Why** when `GIT_CONFIG_GLOBAL` selects another file, alias cleanup can inspect or back up the wrong config before Git edits the selected one.
 - **Changes** both installers MUST use a nonempty `GIT_CONFIG_GLOBAL` for the optional alias cleanup and its backup, and name the selected file in the confirmation. Refusal MUST leave both files unchanged and create no backup. Acceptance MUST back up the selected file byte for byte, remove its aliases, and preserve unrelated configuration and the ordinary home config.
 - **Checks** the isolated Bash acceptance fixture MUST exercise the actual selected config without overriding the installer's resolved path. The Windows `test.sh` suite MUST run `tests/installer.ps1` against the actual installer setup and cleanup functions, with disposable home and selected config files and controlled confirmation responses. It MUST verify the named path, refusal, byte-exact backup, alias removal, unrelated config preservation and a harmless cleanup rerun. Interactive console behavior remains a separate check.
+
+### 2026-12-11 Document keyboard access to the cleanup launcher
+
+- The README MUST describe keyboard activation of the Windows shortcut and a
+  PowerShell invocation with the explicit `-Repository` parameter.
+- Both paths MUST retain the existing cleanup preview and confirmation prompts.
+  This documentation change does not alter the launcher or its safety checks.
