@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Branch picker accessibility** Use the configured fzf text colours for worktree paths and the current-worktree label instead of fixed grey.
+
 - **Windows cleanup accessibility** Document keyboard activation and a direct repository path without bypassing confirmation.
 
 - **Windows installer tests** Exercise the selected global config, refusal, exact backup, accepted cleanup and rerun through the PowerShell installer functions in disposable files.

@@ -62,3 +62,27 @@ git -C "$tmp/restricted" r >/dev/null 2>&1
 expect_eq 'git r refreshes the excluded default ref' "$new_default" "$(git -C "$tmp/restricted" rev-parse refs/remotes/origin/main)"
 expect_eq 'git r rebases onto the new default tip' "$new_default" "$(git -C "$tmp/restricted" merge-base HEAD "$new_default")"
 expect_eq 'git r preserves the configured fetch refspec' '+refs/heads/remote-only:refs/remotes/origin/remote-only' "$(git -C "$tmp/restricted" config --get remote.origin.fetch)"
+
+# Exercise the real branch-picker output with a canceling fzf stub. Force the
+# shared palette even in non-terminal CI to catch regressions on light themes.
+mkdir -p "$tmp/sb-alias/bin" "$tmp/fzf-sb"
+cp "$repo/bin/git-sb" "$repo/bin/_shared.sh" "$tmp/sb-alias/bin/"
+cat >>"$tmp/sb-alias/bin/_shared.sh" <<'EOF'
+CLR_FAINT=$'\033[38;5;244m'
+CLR_OFF=$'\033[0m'
+EOF
+cat >"$tmp/fzf-sb/fzf" <<'EOF'
+#!/usr/bin/env bash
+cat >"$SB_MENU"
+exit 1
+EOF
+chmod +x "$tmp/fzf-sb/fzf"
+git worktree add -q -b sb-picker-linked "$tmp/sb-picker-linked"
+sb_before=$(git b)
+SB_MENU="$tmp/sb-menu" PATH="$tmp/fzf-sb:$PATH" bash "$tmp/sb-alias/bin/git-sb"
+expect_in 'git sb labels the current worktree in plain text' '(this worktree)' "$(<"$tmp/sb-menu")"
+expect_in 'git sb names the linked worktree' 'sb-picker-linked' "$(<"$tmp/sb-menu")"
+expect_eq 'git sb does not override the picker text foreground' '' "$(grep -F $'\033' "$tmp/sb-menu" || true)"
+expect_eq 'canceling git sb leaves the branch unchanged' "$sb_before" "$(git b)"
+git worktree remove "$tmp/sb-picker-linked"
+git branch -q -D sb-picker-linked

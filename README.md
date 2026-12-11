@@ -107,6 +107,9 @@ PATH: in the VS Code palette, run "Shell Command: Install 'code'". With
 
 `git sb` works without the function too. It then prints the path and stays put.
 
+The branch picker uses the configured fzf text colours for branch names and
+worktree paths, with a text label for the current worktree.
+
 ## The aliases
 
 `git a` prints this list, taken from the comments in the scripts. An alias that

@@ -29,10 +29,10 @@ main() {
 # Newest branch first, each followed by the folder of the worktree that holds it.
 picker_lines() {
 	git for-each-ref --sort=-committerdate --format='%(refname:lstrip=2)%09%(worktreepath)' refs/heads/ |
-		awk -F'\t' -v here="$here" -v faint="$CLR_FAINT" -v off="$CLR_OFF" '
+		awk -F'\t' -v here="$here" '
 			$2 == "" { print $1; next }
-			$2 == here { printf "%-50s %s(this worktree)%s\n", $1, faint, off; next }
-			{ printf "%-50s %s%s%s\n", $1, faint, $2, off }'
+			$2 == here { printf "%-50s (this worktree)\n", $1; next }
+			{ printf "%-50s %s\n", $1, $2 }'
 }
 
 main
