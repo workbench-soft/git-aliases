@@ -69,28 +69,8 @@ mkdir -p "$tmp/sb-alias/bin"
 cp "$repo/bin/git-sb" "$repo/bin/_shared.sh" "$tmp/sb-alias/bin/"
 # A shell function is visible to command -v on Git Bash as well as Linux.
 cat >>"$tmp/sb-alias/bin/_shared.sh" <<'EOF'
-CLR_FAINT=
-git worktree add -q -b sb-picker-linked "$tmp/sb-picker-linked"
-sb_before=$(git b)
-SB_MENU="$tmp/sb-menu" bash "$tmp/sb-alias/bin/git-sb"
-expect_in 'git sb labels the current worktree in plain text' '(this worktree)' "$(<"$tmp/sb-menu")"
-expect_in 'git sb names the linked worktree' 'sb-picker-linked' "$(<"$tmp/sb-menu")"
-expect_eq 'git sb does not override the picker text foreground' '' "$(grep -F $'\033' "$tmp/sb-menu" || true)"
-expect_eq 'canceling git sb leaves the branch unchanged' "$sb_before" "$(git b)"
-git worktree remove "$tmp/sb-picker-linked"
-git branch -q -D sb-picker-linked
-\033[38;5;244m'
-CLR_OFF=
-git worktree add -q -b sb-picker-linked "$tmp/sb-picker-linked"
-sb_before=$(git b)
-SB_MENU="$tmp/sb-menu" PATH="$tmp/fzf-sb:$PATH" bash "$tmp/sb-alias/bin/git-sb"
-expect_in 'git sb labels the current worktree in plain text' '(this worktree)' "$(<"$tmp/sb-menu")"
-expect_in 'git sb names the linked worktree' 'sb-picker-linked' "$(<"$tmp/sb-menu")"
-expect_eq 'git sb does not override the picker text foreground' '' "$(grep -F $'\033' "$tmp/sb-menu" || true)"
-expect_eq 'canceling git sb leaves the branch unchanged' "$sb_before" "$(git b)"
-git worktree remove "$tmp/sb-picker-linked"
-git branch -q -D sb-picker-linked
-\033[0m'
+CLR_FAINT=$'\033[38;5;244m'
+CLR_OFF=$'\033[0m'
 fzf() {
 	cat >"$SB_MENU"
 	return 1
@@ -98,7 +78,7 @@ fzf() {
 EOF
 git worktree add -q -b sb-picker-linked "$tmp/sb-picker-linked"
 sb_before=$(git b)
-SB_MENU="$tmp/sb-menu" PATH="$tmp/fzf-sb:$PATH" bash "$tmp/sb-alias/bin/git-sb"
+SB_MENU="$tmp/sb-menu" bash "$tmp/sb-alias/bin/git-sb"
 expect_in 'git sb labels the current worktree in plain text' '(this worktree)' "$(<"$tmp/sb-menu")"
 expect_in 'git sb names the linked worktree' 'sb-picker-linked' "$(<"$tmp/sb-menu")"
 expect_eq 'git sb does not override the picker text foreground' '' "$(grep -F $'\033' "$tmp/sb-menu" || true)"
