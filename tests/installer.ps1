@@ -38,6 +38,8 @@ $fixture = Join-Path $Scratch 'installer-functions.ps1'
 $prefix = $ast.Extent.Text.Substring(0, $lastFunction.Extent.EndOffset - $ast.Extent.StartOffset)
 Set-Content -LiteralPath $fixture -Encoding UTF8 -Value $prefix
 Copy-Item -LiteralPath (Join-Path $root 'aliases.gitconfig') -Destination $Scratch
+$fixtureShell = New-Item -ItemType Directory -Path (Join-Path $Scratch 'shell')
+Copy-Item -LiteralPath (Join-Path $root 'shell/install-git-config.ps1') -Destination $fixtureShell.FullName
 . $fixture
 
 # Only the confirmation response is replaced; the real cleanup and backup run.
