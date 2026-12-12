@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Remote selection checks** Keep remote helpers in their own module so the Linux source-line gate can run the existing regression checks and timing comparison.
+
 - **Remote selection** Avoid starting `grep` to count remote names when `origin` is missing. Preserve the single-remote fallback, ambiguity refusal and origin preference.
 
 - `git db` shows Esc as the cancel key; regression coverage checks that cancellation preserves branches and worktrees.
