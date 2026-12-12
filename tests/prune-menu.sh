@@ -76,16 +76,7 @@ expect_eq 'cancel keeps the plain branch' yes "$(git show-ref --verify --quiet r
 expect_eq 'cancel keeps the worktree folder' yes "$(exists "$tmp/clean worktree")"
 expect_eq 'cancel keeps the worktree branch' yes "$(git show-ref --verify --quiet refs/heads/delete-clean && echo yes || echo no)"
 
-export pick=
-git db >"$tmp/out" 2>&1
-expect_eq 'git db deletes the worktree folder' no "$(exists "$tmp/clean worktree")"
-expect_eq 'git db deletes the worktree metadata in .git' no "$(exists "$clean_gitdir")"
-expect_eq 'git db deletes the branch ref' '' "$(git branch --list delete-clean)"
-expect_eq 'git db deletes the branch config' '' "$(git config --get branch.delete-clean.description || true)"
-expect_eq 'git db deletes the branch reflog' no "$(git reflog exists refs/heads/delete-clean && echo yes || echo no)"
-expect_in 'git db hands fzf the labelled lines' '[branch]' "$(<"$tmp/menu")"
-expect_eq 'git db deletes a plain branch picked with the rest' '' "$(git branch --list delete-plain)"
-delete-clean\ndelete-plain'
+export pick=$'delete-clean\ndelete-plain'
 git db >"$tmp/out" 2>&1
 expect_eq 'git db deletes the worktree folder' no "$(exists "$tmp/clean worktree")"
 expect_eq 'git db deletes the worktree metadata in .git' no "$(exists "$clean_gitdir")"
