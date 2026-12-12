@@ -16,7 +16,7 @@ git branch -q -D master-elsewhere
 
 # A copy of the alias, with a stub in place of the terminal question.
 mkdir -p "$tmp/master-alias/bin"
-cp "$repo/bin/git-master" "$repo/bin/_shared.sh" "$tmp/master-alias/bin/"
+cp "$repo/bin/git-master" "$repo/bin/_shared.sh" "$repo/bin/_remote.sh" "$tmp/master-alias/bin/"
 # shellcheck disable=SC2016
 echo 'ask_yes() { [[ ${answer_yes:-no} == yes ]]; }' >>"$tmp/master-alias/bin/_shared.sh"
 git commit -q --allow-empty -m 'local only'
@@ -66,7 +66,7 @@ expect_eq 'git r preserves the configured fetch refspec' '+refs/heads/remote-onl
 # Exercise the real branch-picker output with a canceling fzf stub. Force the
 # shared palette even in non-terminal CI to catch regressions on light themes.
 mkdir -p "$tmp/sb-alias/bin"
-cp "$repo/bin/git-sb" "$repo/bin/_shared.sh" "$tmp/sb-alias/bin/"
+cp "$repo/bin/git-sb" "$repo/bin/_shared.sh" "$repo/bin/_remote.sh" "$tmp/sb-alias/bin/"
 # A shell function is visible to command -v on Git Bash as well as Linux.
 cat >>"$tmp/sb-alias/bin/_shared.sh" <<'EOF'
 CLR_FAINT=$'\033[38;5;244m'

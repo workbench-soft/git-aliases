@@ -44,7 +44,7 @@ if command -v setsid >/dev/null 2>&1; then
 fi
 
 mkdir -p "$tmp/hr-cancel/bin"
-cp "$repo/bin/git-hr" "$repo/bin/_shared.sh" "$tmp/hr-cancel/bin/"
+cp "$repo/bin/git-hr" "$repo/bin/_shared.sh" "$repo/bin/_remote.sh" "$tmp/hr-cancel/bin/"
 printf '\nask_yes() { return 1; }\n' >>"$tmp/hr-cancel/bin/_shared.sh"
 expect_refusal 'a declined confirmation does not apply' 'cancelled; nothing changed' \
 	git -C "$hr_repo" -c gitaliases.dir="$tmp/hr-cancel" hr

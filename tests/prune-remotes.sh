@@ -28,7 +28,7 @@ git --git-dir="$tmp/second.git" update-ref -d refs/heads/prune-second
 git remote add dead "$tmp/no-such-remote.git"
 # A copy of the alias, with the stub in place of the terminal question.
 mkdir -p "$tmp/aliases/bin"
-cp "$repo/bin/git-dbm" "$repo/bin/_shared.sh" "$repo/bin/_prune.sh" "$tmp/aliases/bin/"
+cp "$repo/bin/git-dbm" "$repo/bin/_shared.sh" "$repo/bin/_remote.sh" "$repo/bin/_prune.sh" "$tmp/aliases/bin/"
 declare -f ask_yes >>"$tmp/aliases/bin/_prune.sh"
 export answer_yes=yes
 git -c gitaliases.dir="$tmp/aliases" dbm >"$tmp/out" 2>&1
