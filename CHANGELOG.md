@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `git db` shows Esc as the cancel key; regression coverage checks that cancellation preserves branches and worktrees.
+
 - **Branch picker accessibility** Use the configured fzf text colours for worktree paths and the current-worktree label instead of fixed grey.
 
 - **Windows cleanup accessibility** Document keyboard activation and a direct repository path without bypassing confirmation.

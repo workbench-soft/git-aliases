@@ -26,6 +26,8 @@ cat >"$tmp/fzf-db/fzf" <<'EOF'
 #!/usr/bin/env bash
 menu=$(cat)
 printf '%s\n' "$menu" >"$scratch/menu"
+printf '%s\n' "$@" >"$scratch/menu-args"
+[[ ${cancel_db:-no} != yes ]] || exit 130
 printf '%s\n' "$menu" | awk -F'\t' 'index("\n" ENVIRON["pick"] "\n", "\n" $1 "\n")'
 EOF
 chmod +x "$tmp/fzf-db/fzf"
@@ -67,6 +69,12 @@ expect_eq 'from a linked worktree the menu leaves out the main one' '' "$(awk -F
 expect_eq 'from a linked worktree the menu leaves out that worktree' '' "$(grep -F delete-dirty <<<"$menu_from_linked" || true)"
 menu_from_detached=$(cd "$tmp/detached" && read_worktrees && prune_candidates all)
 expect_eq 'from a detached worktree the menu leaves out that worktree' '' "$(grep -F '[worktree detached]' <<<"$menu_from_detached" || true)"
+
+cancel_db=yes git db >"$tmp/out" 2>&1
+expect_in 'git db advertises the cancel key' 'Esc to cancel' "$(<"$tmp/menu-args")"
+expect_eq 'cancel keeps the plain branch' yes "$(git show-ref --verify --quiet refs/heads/delete-plain && echo yes || echo no)"
+expect_eq 'cancel keeps the worktree folder' yes "$(exists "$tmp/clean worktree")"
+expect_eq 'cancel keeps the worktree branch' yes "$(git show-ref --verify --quiet refs/heads/delete-clean && echo yes || echo no)"
 
 export pick=$'delete-clean\ndelete-plain'
 git db >"$tmp/out" 2>&1
