@@ -90,13 +90,30 @@ pick_remote() {
 		printf 'origin\n'
 		return 0
 	}
-	local all_remotes count
+	local all_remotes
 	all_remotes=$(git remote)
-	count=$(printf '%s' "$all_remotes" | grep -c . || true)
-	case $count in
-		0) abort 'no remote set up, add one with: git remote add origin <url>' ;;
-		1) printf '%s\n' "$all_remotes" ;;
-		*) abort 'no remote called origin, and more than one to choose from' ;;
+	# Git prints one valid remote name per line. Avoid a grep process and pipe.
+	case $all_remotes in
+		'') abort 'no remote set up, add one with: git remote add origin <url>' ;;
+		*
+}
+
+# Prints the branch <remote>/HEAD names. Without it, master, then main.
+remote_head_branch() {
+	local remote=$1 head_ref fallback
+	if head_ref=$(git symbolic-ref --quiet "refs/remotes/$remote/HEAD" 2>/dev/null); then
+		printf '%s\n' "${head_ref#refs/remotes/"$remote"/}"
+		return 0
+	fi
+	for fallback in master main; do
+		git show-ref --verify --quiet "refs/remotes/$remote/$fallback" || continue
+		printf '%s\n' "$fallback"
+		return 0
+	done
+	abort "no $remote/HEAD, $remote/master or $remote/main found, run: git remote set-head $remote --auto"
+}
+\n'*) abort 'no remote called origin, and more than one to choose from' ;;
+		*) printf '%s\n' "$all_remotes" ;;
 	esac
 }
 

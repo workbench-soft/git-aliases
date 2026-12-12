@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Remote selection** Avoid starting `grep` to count remote names when `origin` is missing. Preserve the single-remote fallback, ambiguity refusal and origin preference.
+
 - `git db` shows Esc as the cancel key; regression coverage checks that cancellation preserves branches and worktrees.
 
 - **Branch picker accessibility** Use the configured fzf text colours for worktree paths and the current-worktree label instead of fixed grey.
