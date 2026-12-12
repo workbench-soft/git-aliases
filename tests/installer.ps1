@@ -73,4 +73,25 @@ $script:asked = ''
 Remove-ClashingAliases
 Assert-True ($script:asked -eq '') 'rerun asked to remove missing aliases'
 Assert-True (@(Get-ChildItem -LiteralPath $Scratch -Filter 'selected config.gitconfig.bak.*').Count -eq 1) 'rerun created another backup'
+
+# With no home config, Git uses the existing XDG config for global writes.
+$env:HOME = Join-Path $Scratch 'xdg home'
+$env:XDG_CONFIG_HOME = Join-Path $Scratch 'xdg config'
+Remove-Item Env:GIT_CONFIG_GLOBAL
+$xdgGitDir = Join-Path $env:XDG_CONFIG_HOME 'git'
+New-Item -ItemType Directory -Path $env:HOME, $xdgGitDir -Force | Out-Null
+$xdgConfig = Join-Path $xdgGitDir 'config'
+Set-Content -LiteralPath $xdgConfig -Encoding Ascii -Value "[alias]`n  co = checkout`n[user]`n  name = XDG"
+$xdgHash = File-Hash $xdgConfig
+$confirmFixture = ${function:Confirm-Step}
+. $fixture
+Set-Item Function:Confirm-Step -Value $confirmFixture
+Assert-True ($userGitconfig -eq $xdgConfig) 'wrong XDG config path'
+Remove-ClashingAliases
+$xdgBackups = @(Get-ChildItem -LiteralPath $xdgGitDir -Filter 'config.bak.*')
+Assert-True ($xdgBackups.Count -eq 1) 'XDG config must have one backup'
+Assert-True ((File-Hash $xdgBackups[0].FullName) -eq $xdgHash) 'XDG backup must be byte exact'
+Assert-True (-not (Test-Path -LiteralPath (Join-Path $env:HOME '.gitconfig'))) 'home config unexpectedly created'
+git config --file $xdgConfig --get alias.co | Out-Null
+Assert-True ($LASTEXITCODE -eq 1) 'XDG alias was not removed'
 Write-Output 'installer cleanup acceptance passed'
