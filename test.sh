@@ -34,6 +34,8 @@ trap 'rm -rf "$tmp"' EXIT
 . "$repo/tests/branches.sh"
 # shellcheck source=tests/remotes.sh
 . "$repo/tests/remotes.sh"
+# shellcheck source=tests/pick-remote.sh
+. "$repo/tests/pick-remote.sh"
 # shellcheck source=tests/prune-menu.sh
 . "$repo/tests/prune-menu.sh"
 # shellcheck source=tests/prune-dirty.sh

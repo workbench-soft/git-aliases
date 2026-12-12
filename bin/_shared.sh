@@ -90,13 +90,13 @@ pick_remote() {
 		printf 'origin\n'
 		return 0
 	}
-	local all_remotes count
+	local all_remotes
 	all_remotes=$(git remote)
-	count=$(printf '%s' "$all_remotes" | grep -c . || true)
-	case $count in
-		0) abort 'no remote set up, add one with: git remote add origin <url>' ;;
-		1) printf '%s\n' "$all_remotes" ;;
-		*) abort 'no remote called origin, and more than one to choose from' ;;
+	# Git prints one valid remote name per line. Avoid a grep process and pipe.
+	case $all_remotes in
+		'') abort 'no remote set up, add one with: git remote add origin <url>' ;;
+		*$'\n'*) abort 'no remote called origin, and more than one to choose from' ;;
+		*) printf '%s\n' "$all_remotes" ;;
 	esac
 }
 
