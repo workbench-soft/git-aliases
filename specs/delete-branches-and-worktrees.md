@@ -70,3 +70,9 @@ A deleted branch used to leave its worktree folder on disk. The delete aliases n
   gone upstream counts as pushed, since a merged PR deletes its branch. Plain
   branches then go in one `git branch -D`. Git deletes the rest when one fails,
   so the alias names each branch still there or unknown to git.
+
+## 2026-12-13 One sorted scan for gone-upstream branches
+
+- **Why** `git dbm` used two full local branch enumerations and a repeated string-membership search before displaying the deletion menu.
+- **Change** Read gone-upstream branches in descending committer-date order directly from one Git ref enumeration. Keep the all-branches mode, current-branch exclusion and worktree safety checks unchanged.
+- **Checks** Compare the ordered gone list to the previous two-scan algorithm in the existing isolated remote fixture, log paired timings on Linux and Windows, and retain all existing deletion, locked-worktree and remote-failure checks.
