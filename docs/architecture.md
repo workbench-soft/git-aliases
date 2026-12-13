@@ -3,6 +3,11 @@
 Each alias is a bash script in `bin/`. Git finds them through an include in
 `~/.gitconfig`, and `gitaliases.dir` points at the clone.
 
+The prune coordinator (`_prune.sh`) loads read-only inventory and candidate
+selection (`_prune-inventory.sh`), unpushed-commit protection
+(`_prune-unpushed.sh`) and worktree removal operations (`_prune-worktrees.sh`).
+The picker inventory can be loaded without the deletion layer.
+
 ```mermaid
 flowchart LR
   user["git co"] --> gitconfig["~/.gitconfig<br/>include.path"]

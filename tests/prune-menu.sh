@@ -59,6 +59,9 @@ stash_before=$(git rev-parse refs/stash)
 
 read_worktrees
 menu=$(prune_candidates all)
+# Candidate discovery can be loaded without the removal layer.
+standalone_menu=$(bash -eu -o pipefail -c '. "$1"; read_worktrees; prune_candidates all' _ "$repo/bin/_prune-inventory.sh")
+expect_eq 'standalone inventory matches the full prune menu' "$menu" "$standalone_menu"
 expect_in 'the menu marks a plain branch' $'delete-plain\tbranch\t[branch]' "$menu"
 expect_in 'the menu marks a worktree and shows its path' "[worktree] $tmp/clean worktree" "$menu"
 expect_in 'the menu offers detached worktrees' '[worktree detached]' "$menu"
