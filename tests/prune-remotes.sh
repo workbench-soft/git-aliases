@@ -28,10 +28,13 @@ git --git-dir="$tmp/second.git" update-ref -d refs/heads/prune-second
 git remote add dead "$tmp/no-such-remote.git"
 # A copy of the alias, with the stub in place of the terminal question.
 mkdir -p "$tmp/aliases/bin"
-cp "$repo/bin/git-dbm" "$repo/bin/_shared.sh" "$repo/bin/_remote.sh" "$repo/bin/_prune.sh" "$tmp/aliases/bin/"
+cp "$repo/bin/git-dbm" "$repo/bin/_shared.sh" "$repo/bin/_remote.sh" "$repo"/bin/_prune*.sh "$tmp/aliases/bin/"
 declare -f ask_yes >>"$tmp/aliases/bin/_prune.sh"
 export answer_yes=yes
-git -c gitaliases.dir="$tmp/aliases" dbm >"$tmp/out" 2>&1
+if ! git -c gitaliases.dir="$tmp/aliases" dbm >"$tmp/out" 2>&1; then
+	cat "$tmp/out" >&2
+	exit 1
+fi
 expect_in 'git dbm prints the branch labels' 'gone-plain [branch]' "$(<"$tmp/out")"
 expect_in 'git dbm prints the worktree labels' "gone-worktree [worktree] $tmp/gone" "$(<"$tmp/out")"
 expect_eq 'git dbm deletes the gone branches' '' "$(git branch --list 'gone-*')"
