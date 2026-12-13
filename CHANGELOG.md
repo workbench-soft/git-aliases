@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Remote fetch architecture** Share the exact branch refspec across checkout, rebase and default-branch reset; keep tag collision, single-branch clone and remote rewind coverage.
+
 - **CI PowerShell tests** Reuse the executable picker fixture and native wrapper path for the second worktree selection, avoiding three redundant process starts while retaining the Unicode path check.
 
 - **Prune menu performance** Find gone-upstream branches in one sorted Git ref enumeration instead of scanning the local branches twice; keep menu ordering and worktree safeguards unchanged.
