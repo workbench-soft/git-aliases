@@ -10,6 +10,34 @@ for branch in gone-plain gone-worktree delete-locked main; do
 done
 git branch --set-upstream-to=origin/main kept-worktree >/dev/null
 git tag gone-plain
+# The previous two-scan branch discovery, retained for comparison.
+baseline_gone_branches() {
+	local all_branches gone_list branch
+	all_branches=$(git for-each-ref --sort=-committerdate --format='%(refname:lstrip=2)' refs/heads/) || return
+	gone_list=$'\n'$(git for-each-ref --format='%(refname:lstrip=2) %(upstream:track)' refs/heads/ | awk '/\[gone\]/ {print $1}')$'\n' || return
+	while IFS= read -r branch; do
+		if [[ -n $branch && $gone_list == *$'\n'"$branch"$'\n'* ]]; then
+			printf '%s\n' "$branch"
+		fi
+	done <<<"$all_branches"
+	return 0
+}
+
+repeat_gone_discovery() {
+	local i
+	for ((i = 0; i < 5; i++)); do
+		"$1" >/dev/null
+	done
+}
+
+expect_eq 'one scan retains the ordered gone branches' "$(baseline_gone_branches)" "$(branches_with_gone_upstream)"
+(
+	TIMEFORMAT='gone discovery baseline (5 calls): %3R s'
+	time repeat_gone_discovery baseline_gone_branches
+	TIMEFORMAT='gone discovery candidate (5 calls): %3R s'
+	time repeat_gone_discovery branches_with_gone_upstream
+)
+
 read_worktrees
 picked=$(prune_candidates gone)
 expect_in 'the dbm list holds plain branches' $'gone-plain\tbranch\t[branch]' "$picked"

@@ -9,12 +9,13 @@
 # Mode "gone" keeps branches whose upstream was deleted. Mode "all" keeps every
 # branch and adds detached worktrees, with their commit in the first column.
 prune_candidates() {
-	local mode=$1 here current all_branches gone_list='' held=$'\n' branch slot label
+	local mode=$1 here current all_branches held=$'\n' branch slot label
 	here=$(git rev-parse --show-toplevel) || return
 	current=$(git branch --show-current) || return
-	all_branches=$(git for-each-ref --sort=-committerdate --format='%(refname:lstrip=2)' refs/heads/) || return
 	if [[ $mode == gone ]]; then
-		gone_list=$'\n'$(branches_with_gone_upstream)$'\n' || return
+		all_branches=$(branches_with_gone_upstream) || return
+	else
+		all_branches=$(git for-each-ref --sort=-committerdate --format='%(refname:lstrip=2)' refs/heads/) || return
 	fi
 	# Only a branch that a worktree holds needs the loop over the worktrees.
 	for slot in "${!wt_path[@]}"; do
@@ -23,9 +24,6 @@ prune_candidates() {
 
 	while IFS= read -r branch; do
 		[[ -n $branch && $branch != "$current" ]] || continue
-		if [[ $mode == gone && $gone_list != *$'\n'"$branch"$'\n'* ]]; then
-			continue
-		fi
 		if [[ $held != *$'\n'"$branch"$'\n'* ]]; then
 			printf '%s\tbranch\t[branch]\n' "$branch"
 			continue
@@ -75,7 +73,7 @@ read_worktrees() {
 }
 
 branches_with_gone_upstream() {
-	git for-each-ref --format='%(refname:lstrip=2) %(upstream:track)' refs/heads/ |
+	git for-each-ref --sort=-committerdate --format='%(refname:lstrip=2) %(upstream:track)' refs/heads/ |
 		awk '/\[gone\]/ {print $1}'
 }
 
