@@ -9,10 +9,6 @@ on:
   # A run by hand ships main again, once its lint passed. The local-ci page starts it this way.
   workflow_dispatch:
 
-# One release at a time. A newer run waiting here replaces an older waiting one, and ships its commits too.
-concurrency:
-  group: release
-
 permissions:
   actions: read
   contents: write
@@ -36,6 +32,9 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository &&
       contains(fromJSON('["push","workflow_dispatch"]'), github.event.workflow_run.event))
     # The repo is public, so a GitHub runner costs 0 minutes and fork code stays off the PC.
+    # Only eligible releases share the publish queue. Skipped runs cannot evict a pending release.
+    concurrency:
+      group: release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

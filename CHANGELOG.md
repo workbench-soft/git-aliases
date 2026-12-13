@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Release queue** Keep skipped Release runs from displacing a pending publish job. Eligible releases still publish one at a time.
+
 - **Remote selection checks** Keep remote helpers in their own module so the Linux source-line gate can run the existing regression checks and timing comparison.
 
 - **Remote selection** Avoid starting `grep` to count remote names when `origin` is missing. Preserve the single-remote fallback, ambiguity refusal and origin preference.
