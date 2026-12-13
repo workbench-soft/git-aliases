@@ -16,6 +16,9 @@ release before, so a reader sees what changed without reading the log.
 
 - **`.github/workflows/release.yml`** starts on `workflow_run` once `lint.yml` passes on a
   push to `main`. One release runs at a time. It runs on `ubuntu-latest`. The repo is public, so GitHub runners cost 0 minutes and fork code stays off the PC.
+- The release workflow pins the shared change-detection action to a commit and
+  checks out the release revision with credential persistence disabled. The
+  publish step authenticates `gh` through `GH_TOKEN`.
 - **`.github/scripts/next-version.sh`** picks the tag: the date, then the
   number of the release that day.
 - **`.github/scripts/release-notes.sh`** writes the notes from the commits
