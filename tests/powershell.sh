@@ -30,12 +30,11 @@ if [[ $on_windows == yes ]] && command -v powershell >/dev/null 2>&1; then
 	# Windows PowerShell reads git output in the console code page unless told otherwise.
 	git worktree add -q -b far-away "$tmp/Папка"
 	: >"$tmp/Папка/ps-marker.txt"
-	mkdir -p "$tmp/fzf-bin"
+	# Rewriting the existing executable keeps its mode and avoids redundant setup.
 	printf '#!/bin/sh\ngrep -m 1 "^far-away "\n' >"$tmp/fzf-bin/fzf"
-	chmod +x "$tmp/fzf-bin/fzf"
 	cat >"$tmp/sb.ps1" <<EOF
 \$env:PATH = '$(cygpath -w "$tmp/fzf-bin");' + \$env:PATH
-. '$(cygpath -w "$repo/shell/git-sb.ps1")'
+. '$ps1_wrapper'
 git sb *> \$null
 Test-Path -LiteralPath ps-marker.txt
 EOF
