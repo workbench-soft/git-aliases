@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI PowerShell tests** Reuse the executable picker fixture and native wrapper path for the second worktree selection, avoiding three redundant process starts while retaining the Unicode path check.
+
 - **Prune menu performance** Find gone-upstream branches in one sorted Git ref enumeration instead of scanning the local branches twice; keep menu ordering and worktree safeguards unchanged.
 
 - **CI installer tests** Capture the alias listing once for both its count and description assertions instead of launching the same command twice.
