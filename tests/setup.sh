@@ -6,12 +6,12 @@ export GIT_CONFIG_GLOBAL="$tmp/test.gitconfig"
 export GIT_CONFIG_NOSYSTEM=1
 export NO_COLOR=1
 
+# Write constant settings with a shell builtin; Git still quotes the two dynamic paths.
+# Avoid four extra Git process launches on Windows for every test run.
+printf '%s\n' '[user]' '  name = Test User' '  email = test@example.com' \
+	'[commit]' '  gpgsign = false' '[init]' '  defaultBranch = main' >"$GIT_CONFIG_GLOBAL"
 git config --global gitaliases.dir "$repo"
 git config --global include.path "$repo/aliases.gitconfig"
-git config --global user.name 'Test User'
-git config --global user.email 'test@example.com'
-git config --global commit.gpgsign false
-git config --global init.defaultBranch main
 
 git init -q --bare "$tmp/origin.git"
 git clone -q "$tmp/origin.git" "$tmp/work" 2>/dev/null
