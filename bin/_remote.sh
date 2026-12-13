@@ -31,3 +31,10 @@ remote_head_branch() {
 	done
 	abort "no $remote/HEAD, $remote/master or $remote/main found, run: git remote set-head $remote --auto"
 }
+
+# Fetch an exact branch into its full tracking ref, even in single-branch clones.
+# A tag of the same name cannot replace the branch; remote rewinds are tracked.
+fetch_remote_branch() {
+	local remote=$1 branch=$2
+	trace_run git fetch "$remote" "+refs/heads/$branch:refs/remotes/$remote/$branch"
+}

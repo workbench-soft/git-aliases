@@ -74,6 +74,12 @@ git -C "$tmp/twin" srmb >/dev/null 2>&1 || status=$?
 expect_eq 'git srmb succeeds despite a colliding tag' 0 "$status"
 expect_eq 'git srmb uses the full default remote ref' 'twin ahead' "$(git -C "$tmp/twin" log -1 --format=%s)"
 
+# A rewind must refresh the tracking ref as well as a fast-forward does.
+git -C "$tmp/twin-ahead" push -q origin +HEAD^:refs/heads/ref-proof
+git -C "$tmp/twin" checkout -q -b ref-rewind refs/remotes/origin/main^
+git -C "$tmp/twin" r ref-proof >/dev/null 2>&1
+expect_eq 'git r tracks a rewound remote branch' "$(git -C "$tmp/twin-ahead" rev-parse HEAD^)" "$(git -C "$tmp/twin" rev-parse refs/remotes/origin/ref-proof)"
+
 # A remote can name its HEAD branch --upload-pack=<command>, and a clone lands on
 # it. Git runs that command for a remote on disk when the name reaches it as a flag.
 git clone -q "$tmp/origin.git" "$tmp/dash"

@@ -8,6 +8,11 @@ selection (`_prune-inventory.sh`), unpushed-commit protection
 (`_prune-unpushed.sh`) and worktree removal operations (`_prune-worktrees.sh`).
 The picker inventory can be loaded without the deletion layer.
 
+The remote helper (`_remote.sh`) owns explicit branch fetches for checkout,
+rebase and default-branch reset. Its full refspec preserves remote rewinds and
+works when a tag shadows a branch or a single-branch clone excludes the target.
+Each alias still owns its checkout, rebase or reset decisions.
+
 ```mermaid
 flowchart LR
   user["git co"] --> gitconfig["~/.gitconfig<br/>include.path"]
