@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Prune architecture** Separate read-only picker inventory, unpushed-commit protection and worktree removal operations while keeping the existing deletion flow.
+
 - Explain which remote branch `git p` and `git r -c` use.
 
 - **Release queue** Keep skipped Release runs from displacing a pending publish job. Eligible releases still publish one at a time.
