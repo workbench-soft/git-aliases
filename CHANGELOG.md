@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI installer tests** Capture the alias listing once for both its count and description assertions instead of launching the same command twice.
+
 - **CI test startup** Write constant settings in the isolated test Git configuration without four extra Git processes; keep Git's path quoting for dynamic values.
 
 - **Release workflow** Pin the shared change-detection action to a reviewed commit and keep the checkout token out of the local Git config.
