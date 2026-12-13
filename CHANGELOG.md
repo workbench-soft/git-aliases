@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI pre-commit tests** Resolve the fixture tools directory once and read fixture files with Bash instead of launching `cat`, retaining all staged-content and working-copy assertions.
+
 - **Safe checkout** `git co` prints usage for extra arguments before switching or fetching a branch.
 
 - **Remote fetch architecture** Share the exact branch refspec across checkout, rebase and default-branch reset; keep tag collision, single-branch clone and remote rewind coverage.
