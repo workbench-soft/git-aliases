@@ -90,5 +90,7 @@ min_git=${old_git_out##*min_git=}
 expect_in 'install.ps1 warns at the git version install.sh names' "[version]'$min_git'" "$(<"$repo/install.ps1")"
 
 alias_total=$(git config --file "$repo/aliases.gitconfig" --name-only --get-regexp '^alias\.' | grep -c .)
-expect_eq 'git a lists each alias' "$alias_total" "$(git a | grep -c 'bin/git-')"
-expect_in 'git a prints the description under each alias' $'b        bin/git-b\n  Print the current branch name.\n\nc ' "$(git a)"
+# Both assertions inspect the same noninteractive listing; run the alias once.
+alias_listing=$(git a)
+expect_eq 'git a lists each alias' "$alias_total" "$(grep -c 'bin/git-' <<<"$alias_listing")"
+expect_in 'git a prints the description under each alias' $'b        bin/git-b\n  Print the current branch name.\n\nc ' "$alias_listing"
