@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Explain which remote branch `git p` and `git r -c` use.
+
 - **Release queue** Keep skipped Release runs from displacing a pending publish job. Eligible releases still publish one at a time.
 
 - **Remote selection checks** Keep remote helpers in their own module so the Linux source-line gate can run the existing regression checks and timing comparison.

@@ -152,6 +152,17 @@ committing, so switching to a branch and trying again keeps the changes intact.
 If the branch has no upstream, `git cp` also checks that it can select a remote
 before staging or committing. Add a remote or configure an upstream and retry.
 
+### Pull from a branch or rebase onto its upstream
+
+`git p` pulls the branch with your current branch's name and rebases onto it.
+It uses `origin` if present, or the only remote if `origin` is missing. It works
+without an upstream configured. If multiple remotes exist without `origin`,
+it stops and reports that the choice is ambiguous.
+
+Use `git r -c` to fetch and rebase onto the upstream configured for your current
+branch. This follows a different branch name or a different remote if that is
+what the branch tracks.
+
 ### Specify a commit author
 
 `git c --author "Other Person <other@example.com>" message` passes the author
