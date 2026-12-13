@@ -3,13 +3,14 @@
 hook_repo="$tmp/hook repo"
 hook_bin="$tmp/hook-bin"
 mkdir -p "$hook_repo" "$hook_bin"
+hook_bin_path=$(cd "$hook_bin" && pwd)
 git init -q "$hook_repo"
 cat >"$hook_repo/lint.sh" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
 [[ ! -e scratch.txt ]]
 [[ $(git ls-files --stage -- lint.sh) == 100755* ]]
-[[ $(cat tracked.txt) == good ]]
+[[ $(<tracked.txt) == good ]]
 SH
 cat >"$hook_bin/oxfmt" <<'SH'
 #!/usr/bin/env bash
@@ -17,7 +18,7 @@ set -euo pipefail
 [[ $1 == --version ]] && exit 0
 shift 2
 for file in "$@"; do
-	[[ $(cat "$file") != bad ]] || exit 1
+	[[ $(<"$file") != bad ]] || exit 1
 done
 SH
 cat >"$hook_bin/markdownlint-cli2" <<'SH'
@@ -25,7 +26,7 @@ cat >"$hook_bin/markdownlint-cli2" <<'SH'
 set -euo pipefail
 shift
 for file in "$@"; do
-	[[ $(cat "$file") != bad ]] || exit 1
+	[[ $(<"$file") != bad ]] || exit 1
 done
 SH
 # The fixture uses deterministic tools, including on hosts with mise installed.
@@ -39,7 +40,7 @@ git -C "$hook_repo" commit -qm initial
 
 run_hook() (
 	cd "$hook_repo"
-	PATH="$(cd "$hook_bin" && pwd):$PATH" bash "$repo/hooks/pre-commit"
+	PATH="$hook_bin_path:$PATH" bash "$repo/hooks/pre-commit"
 )
 
 printf 'bad\n' >"$hook_repo/-note.md"
@@ -61,7 +62,7 @@ status=0
 run_hook >/dev/null 2>&1 || status=$?
 expect_eq 'hook ignores unstaged and untracked content' 0 "$status"
 expect_eq 'hook preserves the index' "$index_before" "$(git -C "$hook_repo" ls-files --stage)"
-expect_eq 'hook preserves working copy edits' bad "$(cat "$hook_repo/-note.md")"
+expect_eq 'hook preserves working copy edits' bad "$(<"$hook_repo/-note.md")"
 expect_eq 'hook preserves untracked files' yes "$(exists "$hook_repo/scratch.txt")"
 
 # The whole-repo lint must also see staged content, not unstaged repairs.
