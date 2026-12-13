@@ -93,5 +93,4 @@ alias_total=$(git config --file "$repo/aliases.gitconfig" --name-only --get-rege
 # Both assertions inspect the same noninteractive listing; run the alias once.
 alias_listing=$(git a)
 expect_eq 'git a lists each alias' "$alias_total" "$(grep -c 'bin/git-' <<<"$alias_listing")"
-expect_in 'git a prints the description under each alias' 
-b        bin/git-b\n  Print the current branch name.\n\nc ' "$alias_listing"
+expect_in 'git a prints the description under each alias' $'b        bin/git-b\n  Print the current branch name.\n\nc ' "$alias_listing"
