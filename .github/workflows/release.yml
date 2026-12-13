@@ -42,11 +42,12 @@ jobs:
           ref: ${{ env.SHA }}
           # The release notes and the next version need every earlier tag and commit.
           fetch-depth: 0
+          persist-credentials: false
 
       # A push with no change outside Markdown and docs since the last tag cuts no release.
       - name: Look for changes since the last release
         id: affected
-        uses: workbench-soft/ci/actions/affected@main
+        uses: workbench-soft/ci/actions/affected@bc871e63ee5587e005c36a9af3482c1d5ebeb45a # Reviewed shared action
         with:
           since: release
 

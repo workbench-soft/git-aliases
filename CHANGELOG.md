@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Release workflow** Pin the shared change-detection action to a reviewed commit and keep the checkout token out of the local Git config.
+
 - **Prune architecture** Separate read-only picker inventory, unpushed-commit protection and worktree removal operations while keeping the existing deletion flow.
 
 - Explain which remote branch `git p` and `git r -c` use.
