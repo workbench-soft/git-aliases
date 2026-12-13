@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Prune menu performance** Find gone-upstream branches in one sorted Git ref enumeration instead of scanning the local branches twice; keep menu ordering and worktree safeguards unchanged.
+
 - **CI installer tests** Capture the alias listing once for both its count and description assertions instead of launching the same command twice.
 
 - **CI test startup** Write constant settings in the isolated test Git configuration without four extra Git processes; keep Git's path quoting for dynamic values.
