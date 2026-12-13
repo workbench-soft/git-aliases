@@ -166,3 +166,10 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - `git sb` MUST display worktree paths and the current-worktree label without hard-coded ANSI foreground colours, respecting the user's fzf palette.
 - The picker MUST retain textual worktree identification and cancel without switching branches.
 - A regression test MUST capture the picker input with a forced shared palette and verify that no ANSI escapes appear.
+
+### 2026-12-14 Refuse surplus checkout arguments
+
+- **Why** `git co <branch> <extra>` silently switches to the first branch and discards the extra argument.
+- **Changes** Accept exactly one branch name. Surplus arguments MUST print usage and exit before checkout or fetch. Keep existing help and dash-prefix rejection.
+- **Checks** Test a local and remote branch with surplus arguments. Verify the current branch stays unchanged and the remote branch is not fetched.
+- **Docs** Update `README.md`, `docs/features.md` and `CHANGELOG.md`.

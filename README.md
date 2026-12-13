@@ -223,7 +223,8 @@ such as `origin/main` cannot stand in for the branch.
 `git r` also refreshes the default branch when a single-branch clone excludes it
 from its usual fetch refspec.
 `git co` refuses branch names beginning with a dash rather than passing them
-as checkout options.
+as checkout options. It accepts exactly one branch name. Extra arguments
+print usage without switching branches or fetching a remote branch.
 
 ## Adding or changing an alias
 

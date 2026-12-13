@@ -9,6 +9,8 @@ flag_help=(
 	'switches to the branch, or fetches it from the remote when it is not local yet'
 )
 
+(($# <= 1)) || show_usage "$synopsis" "${flag_help[@]}"
+
 wanted=${1:-}
 case $wanted in
 	-h | --help | '') show_usage "$synopsis" "${flag_help[@]}" ;;

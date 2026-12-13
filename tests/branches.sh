@@ -32,6 +32,8 @@ git checkout -q main 2>/dev/null
 
 git co feature-x >/dev/null 2>&1
 expect_eq 'git co switches to a local branch' feature-x "$(git b)"
+expect_refusal 'git co refuses surplus local branch arguments' 'usage: git co <branch>' git co main extra
+expect_eq 'surplus arguments leave the branch unchanged' feature-x "$(git b)"
 
 # A plumbing-created local ref may start with a dash, but checkout reads it as a flag.
 git update-ref refs/heads/--detach HEAD
@@ -43,6 +45,8 @@ git clone -q "$tmp/origin.git" "$tmp/elsewhere"
 git -C "$tmp/elsewhere" checkout -q -b remote-only
 git -C "$tmp/elsewhere" commit -q --allow-empty -m 'made elsewhere'
 git -C "$tmp/elsewhere" push -q -u origin remote-only
+expect_refusal 'git co refuses surplus remote branch arguments' 'usage: git co <branch>' git co remote-only extra
+expect_eq 'surplus arguments do not fetch the remote branch' '' "$(git for-each-ref --format='%(refname)' refs/remotes/origin/remote-only)"
 
 git co remote-only >/dev/null 2>&1
 expect_eq 'git co fetches a branch only the remote has' remote-only "$(git b)"

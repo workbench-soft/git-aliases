@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Safe checkout** `git co` prints usage for extra arguments before switching or fetching a branch.
+
 - **Remote fetch architecture** Share the exact branch refspec across checkout, rebase and default-branch reset; keep tag collision, single-branch clone and remote rewind coverage.
 
 - **CI PowerShell tests** Reuse the executable picker fixture and native wrapper path for the second worktree selection, avoiding three redundant process starts while retaining the Unicode path check.
