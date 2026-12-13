@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI test startup** Write constant settings in the isolated test Git configuration without four extra Git processes; keep Git's path quoting for dynamic values.
+
 - **Release workflow** Pin the shared change-detection action to a reviewed commit and keep the checkout token out of the local Git config.
 
 - **Prune architecture** Separate read-only picker inventory, unpushed-commit protection and worktree removal operations while keeping the existing deletion flow.
