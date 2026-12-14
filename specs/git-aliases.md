@@ -173,3 +173,8 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Changes** Accept exactly one branch name. Surplus arguments MUST print usage and exit before checkout or fetch. Keep existing help and dash-prefix rejection.
 - **Checks** Test a local and remote branch with surplus arguments. Verify the current branch stays unchanged and the remote branch is not fetched.
 - **Docs** Update `README.md`, `docs/features.md` and `CHANGELOG.md`.
+
+### 2026-12-14 Share explicit and default rebase execution
+
+- **Changes** `git r` MUST resolve its target before the shared exact-branch fetch and rebase path. Current-upstream mode (`-c`) MUST retain its existing behavior.
+- **Checks** A missing remote branch MUST fail without rebasing onto a stale local tracking ref. Existing default and explicit branch checks MUST pass.

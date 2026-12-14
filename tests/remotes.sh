@@ -79,7 +79,9 @@ git -C "$tmp/twin-ahead" push -q origin +HEAD^:refs/heads/ref-proof
 git -C "$tmp/twin" checkout -q -b ref-rewind refs/remotes/origin/main^
 git -C "$tmp/twin" r ref-proof >/dev/null 2>&1
 expect_eq 'git r tracks a rewound remote branch' "$(git -C "$tmp/twin-ahead" rev-parse HEAD^)" "$(git -C "$tmp/twin" rev-parse refs/remotes/origin/ref-proof)"
-
+git -C "$tmp/twin" update-ref refs/remotes/origin/missing-for-r refs/remotes/origin/main
+expect_refusal 'git r refuses a missing remote branch' "couldn't find remote ref" git -C "$tmp/twin" r missing-for-r
+expect_eq 'git r keeps HEAD after a failed fetch' "$(git -C "$tmp/twin-ahead" rev-parse HEAD^)" "$(git -C "$tmp/twin" rev-parse HEAD)"
 # A remote can name its HEAD branch --upload-pack=<command>, and a clone lands on
 # it. Git runs that command for a remote on disk when the name reaches it as a flag.
 git clone -q "$tmp/origin.git" "$tmp/dash"

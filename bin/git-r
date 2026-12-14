@@ -29,13 +29,11 @@ esac
 
 remote=$(pick_remote)
 
-if [[ -z ${1:-} ]]; then
+target=${1:-}
+if [[ -z $target ]]; then
 	# A failed lookup ends the script only from an assignment, so it comes first.
-	default_branch=$(remote_head_branch "$remote")
-	fetch_remote_branch "$remote" "$default_branch"
-	trace_run git rebase "refs/remotes/$remote/$default_branch"
-	exit 0
+	target=$(remote_head_branch "$remote")
 fi
 
-fetch_remote_branch "$remote" "$1"
-trace_run git rebase "refs/remotes/$remote/$1"
+fetch_remote_branch "$remote" "$target"
+trace_run git rebase "refs/remotes/$remote/$target"
