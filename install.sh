@@ -9,6 +9,8 @@ set -euo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && { pwd -W 2>/dev/null || pwd; })
 # shellcheck source=bin/_shared.sh
 . "$repo/bin/_shared.sh"
+# shellcheck source=_install-files.sh
+. "$repo/_install-files.sh"
 index="$repo/aliases.gitconfig"
 user_gitconfig="${GIT_CONFIG_GLOBAL:-$HOME/.gitconfig}"
 zshrc="$HOME/.zshrc"
@@ -26,14 +28,6 @@ main() {
 	echo
 	git -C "$repo" config core.hooksPath hooks
 	prove_install
-}
-
-keep_copy() {
-	[[ -f $1 ]] || return 0
-	local copy
-	copy="$1.bak.$(date +%Y%m%d%H%M%S)"
-	cp "$1" "$copy"
-	echo "  backup: $copy"
 }
 
 # git db and git dbm read `git worktree list -z`, added in git 2.36.
@@ -84,29 +78,8 @@ link_aliases() {
 	echo
 }
 
-# git sb prints "__cd__ <path>", and the zsh function turns it into a cd.
 offer_zsh_wrapper() {
-	local line_no
-	if [[ -f $zshrc ]] && grep -qF 'shell/git-sb.zsh' "$zshrc"; then
-		echo 'zsh: already sources shell/git-sb.zsh'
-	elif [[ -f $zshrc ]] && grep -qF '__cd__' "$zshrc"; then
-		line_no=$(grep -nF '__cd__' "$zshrc" | head -1 | cut -d: -f1)
-		echo "zsh: ~/.zshrc has its own copy of the wrapper, around line $line_no."
-		if ask_yes '     Append the repo version, so the repo becomes the single source?'; then
-			keep_copy "$zshrc"
-			printf '\n# git-aliases, replaces the older git() wrapper above\n%s\n' "$zsh_line" >>"$zshrc"
-			echo '  appended, the old block is now dead code you can delete'
-			echo '  pick it up with: exec zsh'
-		else
-			echo '  left as is'
-		fi
-	elif ask_yes 'zsh: let git sb change directory by sourcing it from ~/.zshrc?'; then
-		keep_copy "$zshrc"
-		printf '\n# git-aliases\n%s\n' "$zsh_line" >>"$zshrc"
-		echo '  added, pick it up with: exec zsh'
-	else
-		echo "zsh: skipped, add this to ~/.zshrc yourself: $zsh_line"
-	fi
+	install_zsh_wrapper "$zshrc" "$zsh_line"
 }
 
 prove_install() {

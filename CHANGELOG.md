@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Installer architecture** Separate file backups and zsh profile migration from Bash installation orchestration. Keep prompts and existing behavior, with regression coverage for declining, accepting and rerunning legacy wrapper migration.
+
 - **CI pre-commit tests** Resolve the fixture tools directory once and read fixture files with Bash instead of launching `cat`, retaining all staged-content and working-copy assertions.
 
 - **Safe checkout** `git co` prints usage for extra arguments before switching or fetching a branch.
