@@ -12,6 +12,8 @@ flag_help=(
 	'<branch>      rebase onto that branch on the remote'
 )
 
+(($# <= 1)) || show_usage "$synopsis" "${flag_help[@]}"
+
 case ${1:-} in
 	-h | --help) show_usage "$synopsis" "${flag_help[@]}" ;;
 	-c)
