@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Alias listing reliability** Report a malformed alias index as a failed command rather than a successful empty listing.
+
 - **Rebase architecture** Share the fetch-and-rebase path between explicit and default branch targets, with regression coverage for a failed fetch leaving HEAD unchanged.
 
 - **Installer architecture** Separate file backups and zsh profile migration from Bash installation orchestration. Keep prompts and existing behavior, with regression coverage for declining, accepting and rerunning legacy wrapper migration.

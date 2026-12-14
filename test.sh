@@ -48,6 +48,8 @@ trap 'rm -rf "$tmp"' EXIT
 . "$repo/tests/powershell.sh"
 # shellcheck source=tests/installer.sh
 . "$repo/tests/installer.sh"
+# shellcheck source=tests/alias-list.sh
+. "$repo/tests/alias-list.sh"
 # shellcheck source=tests/installer-legacy-profile.sh
 . "$repo/tests/installer-legacy-profile.sh"
 # shellcheck source=tests/pre-commit.sh
