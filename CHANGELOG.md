@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Safe rebase** `git r` refuses extra arguments before fetching or rebasing.
+
 - Separate alias-index and script-contract lint checks from the lint entry point without changing diagnostics or tool checks.
 
 - **Alias listing reliability** Report a malformed alias index as a failed command rather than a successful empty listing.

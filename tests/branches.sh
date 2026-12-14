@@ -48,6 +48,12 @@ git -C "$tmp/elsewhere" push -q -u origin remote-only
 expect_refusal 'git co refuses surplus remote branch arguments' 'usage: git co <branch>' git co remote-only extra
 expect_eq 'surplus arguments do not fetch the remote branch' '' "$(git for-each-ref --format='%(refname)' refs/remotes/origin/remote-only)"
 
+rebase_before=$(git rev-parse HEAD)
+expect_refusal 'git r refuses surplus branch arguments' 'usage: git r' git r remote-only extra
+expect_refusal 'git r refuses surplus upstream arguments' 'usage: git r' git r -c extra
+expect_eq 'surplus rebase arguments leave HEAD unchanged' "$rebase_before" "$(git rev-parse HEAD)"
+expect_eq 'surplus rebase arguments leave the remote branch unfetched' '' "$(git for-each-ref --format='%(refname)' refs/remotes/origin/remote-only)"
+
 git co remote-only >/dev/null 2>&1
 expect_eq 'git co fetches a branch only the remote has' remote-only "$(git b)"
 git clone -q --single-branch "$tmp/origin.git" "$tmp/single"
