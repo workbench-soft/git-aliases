@@ -80,3 +80,14 @@ with CRLF endings. Bash then stops on `set -euo pipefail\r`.
   PowerShell invocation with the explicit `-Repository` parameter.
 - Both paths MUST retain the existing cleanup preview and confirmation prompts.
   This documentation change does not alter the launcher or its safety checks.
+
+### 2026-12-14 Preserve literal Windows checkout paths in new profiles
+
+- **Why** PowerShell parses the generated profile on every startup. A double-quoted
+  checkout path can expand dollar expressions or consume backticks when parsed again.
+- **Changes** New profile entries MUST use a single-quoted literal path and double
+  embedded apostrophes. Existing profile entries are not automatically rewritten.
+- **Checks** The Windows installer fixture MUST use a checkout path containing
+  spaces, a dollar sign, apostrophes and a backtick, write a disposable profile
+  through the actual installer function, and source it to verify the wrapper loads.
+  A rerun MUST leave the saved entry unchanged.

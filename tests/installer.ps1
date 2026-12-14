@@ -96,4 +96,4 @@ Assert-True ((File-Hash $xdgBackups[0].FullName) -eq $xdgHash) 'XDG backup must 
 Assert-True (-not (Test-Path -LiteralPath (Join-Path $env:HOME '.gitconfig'))) 'home config unexpectedly created'
 git config --file $xdgConfig --get alias.co | Out-Null
 Assert-True ($LASTEXITCODE -eq 1) 'XDG alias was not removed'
-Write-Output 'installer cleanup acceptance passed'
+. (Join-Path $root 'tests/installer-profile.ps1')

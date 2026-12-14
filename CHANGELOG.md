@@ -42,6 +42,8 @@
 
 - **Windows installer tests** Exercise the selected global config, refusal, exact backup, accepted cleanup and rerun through the PowerShell installer functions in disposable files.
 
+- **Windows installer compatibility** Quote new PowerShell profile paths literally, including dollar signs, apostrophes and backticks; exercise the saved profile in a disposable checkout.
+
 - **Installer backup** Respect `GIT_CONFIG_GLOBAL` in both installers when asking about and backing up clashing aliases.
 
 - **Safe commit and push** `git cp` checks the push destination before staging or committing when the branch has no upstream.

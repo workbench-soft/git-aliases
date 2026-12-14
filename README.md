@@ -54,6 +54,8 @@ git clone git@github.com:workbench-soft/git-aliases.git "$HOME\.git-aliases"; po
 - **Shell** `install.ps1` adds a line to `$PROFILE` that dot-sources
   [shell/git-sb.ps1](shell/git-sb.ps1). Windows PowerShell and PowerShell 7
   each have a profile, so run it from each one you use.
+  New profile entries preserve spaces, dollar signs, apostrophes and backticks
+  in the checkout path literally.
 - **Execution policy** `Restricted`, the Windows default, skips `$PROFILE`.
   The installer warns about it. To allow the profile:
   `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
