@@ -8,7 +8,9 @@ $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot -replace '\\', '/'
 . (Join-Path $PSScriptRoot 'shell/install-git-config.ps1')
 $profileFile = $PROFILE.CurrentUserCurrentHost
-$profileLine = ". `"$PSScriptRoot\shell\git-sb.ps1`""
+# The saved profile is parsed again in a later PowerShell session.
+$profileScript = Join-Path $PSScriptRoot 'shell\git-sb.ps1'
+$profileLine = ". '" + $profileScript.Replace("'", "''") + "'"
 
 # Without a console (a pipe, CI) every question gets a no.
 function Confirm-Step([string]$Question) {
