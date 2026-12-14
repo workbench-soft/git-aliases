@@ -11,7 +11,9 @@ The picker inventory can be loaded without the deletion layer.
 The remote helper (`_remote.sh`) owns explicit branch fetches for checkout,
 rebase and default-branch reset. Its full refspec preserves remote rewinds and
 works when a tag shadows a branch or a single-branch clone excludes the target.
-Each alias still owns its checkout, rebase or reset decisions.
+Each alias still owns its checkout, rebase or reset decisions. In `git r`,
+explicit and default target selection converge on one fetch-and-rebase path;
+the current-upstream (`-c`) mode remains separate.
 
 ```mermaid
 flowchart LR
