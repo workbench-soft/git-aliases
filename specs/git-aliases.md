@@ -20,6 +20,12 @@ None written down yet.
 
 ## Changes
 
+### 2026-12-14 Report alias index read failures
+
+- **Why** A failed `git config` in process substitution can leave `git a` returning success with an empty list.
+- **Changes** Keep the config read in the checked pipeline so failures propagate. Preserve normal alias formatting and paging.
+- **Checks** Exercise a malformed disposable index and the existing successful listing assertions.
+
 ### 2025-09-16 Short git aliases, an installer and tests
 
 Finished on 2025-09-16, before the history reset to one commit. The local backup mirror of `git-aliases` keeps the old commits under `refs/backup/main`.

@@ -5,7 +5,7 @@ Short git aliases, ready for any machine.
 ## Aliases
 
 - **What it gives** short commands for common git work, such as `git co`, `git cp` and `git last`.
-- **Where** run `git a` to list each alias with what it does.
+- **Where** run `git a` to list each alias with what it does. A malformed alias index returns a nonzero status.
 - **Commit metadata** `git c` accepts separate or attached `--author` and `--date` values without adding them to the message.
 - **Safe commit and push** `git cp` refuses detached HEAD and missing or ambiguous push destinations without staging or committing changes.
 - **Safe checkout** `git co` refuses dash-prefixed branch names and extra arguments before checkout or fetch.

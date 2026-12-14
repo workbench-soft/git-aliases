@@ -21,11 +21,16 @@ main() {
 # git config -z prints each entry as "alias.<name>\n<command>\0". One awk reads
 # every script, since a process per alias costs about 0.1 s on Windows.
 print_aliases() {
+	# Keep git config in the pipeline so pipefail reports a broken index.
+	git config --file "$index" --null --get-regexp '^alias\.' | format_aliases
+}
+
+format_aliases() {
 	local entry alias_name
 	while IFS= read -r -d '' entry; do
 		alias_name=${entry%%$'\n'*}
 		printf '%s\t%s\n' "${alias_name#alias.}" "${entry##*/}"
-	done < <(git config --file "$index" --null --get-regexp '^alias\.') |
+	done |
 		awk -F'\t' -v bin="$repo/bin/" -v name="$CLR_COMMAND" -v faint="$CLR_FAINT" -v hint="$CLR_HINT" -v off="$CLR_OFF" '
 		{
 			printf "%s%-8s%s %sbin/%s%s\n", name, $1, off, faint, $2, off
