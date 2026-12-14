@@ -41,6 +41,11 @@ The Bash installer coordinates installation in `install.sh`. The sourced
 installer passes the profile path and source line explicitly. Prompts,
 backup naming and rerun behavior stay unchanged.
 
+The lint entry point delegates alias index and README consistency to
+`_lint-index.sh`, and tracked file modes and script contracts to
+`_lint-files.sh`. The entry point retains diagnostic aggregation and external
+tool checks. The same lint command still checks every alias and script.
+
 ## The path of one call
 
 ```mermaid
