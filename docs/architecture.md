@@ -34,6 +34,11 @@ flowchart LR
 | Checks          | `lint.sh`, `test.sh`, `hooks/pre-commit`, `.github/workflows/lint.yml` | Keep the scripts working                                        |
 | Release         | `.github/workflows/release.yml`, `.github/scripts/`                    | Tags each push to main that passes lint and publishes its notes |
 
+The Bash installer coordinates installation in `install.sh`. The sourced
+`_install-files.sh` module owns file backups and zsh profile migration; the
+installer passes the profile path and source line explicitly. Prompts,
+backup naming and rerun behavior stay unchanged.
+
 ## The path of one call
 
 ```mermaid
