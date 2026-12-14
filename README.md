@@ -164,6 +164,7 @@ it stops and reports that the choice is ambiguous.
 Use `git r -c` to fetch and rebase onto the upstream configured for your current
 branch. This follows a different branch name or a different remote if that is
 what the branch tracks.
+A deleted remote upstream stops the rebase instead of using a stale tracking ref.
 
 ### Specify a commit author
 

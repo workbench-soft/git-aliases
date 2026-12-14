@@ -10,7 +10,7 @@ Short git aliases, ready for any machine.
 - **Safe commit and push** `git cp` refuses detached HEAD and missing or ambiguous push destinations without staging or committing changes.
 - **Safe checkout** `git co` refuses dash-prefixed branch names and extra arguments before checkout or fetch.
 - **Safe rebase** `git r` refuses extra arguments before fetching or rebasing.
-- **Remote branches** checkout, rebase and reset select the full remote-tracking reference when a tag shares its name. `git r` refreshes the default branch even when the configured fetch refspec excludes it.
+- **Remote branches** checkout, rebase and reset select the full remote-tracking reference when a tag shares its name. `git r` refreshes the default branch even when the configured fetch refspec excludes it. Current-upstream rebase (`git r -c`) stops when the remote branch has been deleted and supports local upstreams.
 - **Limits** each alias starts bash, so it takes about 0.3 s on Windows.
 
 Spec: [git-aliases](../specs/git-aliases.md).

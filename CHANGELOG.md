@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Current-upstream rebase** Stop when the configured remote upstream has been deleted instead of silently rebasing onto a stale tracking ref. Preserve local upstream support.
+
 - **Safe rebase** `git r` refuses extra arguments before fetching or rebasing.
 
 - Separate alias-index and script-contract lint checks from the lint entry point without changing diagnostics or tool checks.
