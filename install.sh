@@ -14,7 +14,7 @@ repo=$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && { pwd -W 2>/dev/null || pwd; }
 index="$repo/aliases.gitconfig"
 user_gitconfig="${GIT_CONFIG_GLOBAL:-$HOME/.gitconfig}"
 zshrc="$HOME/.zshrc"
-zsh_line="source \"$repo/shell/git-sb.zsh\""
+zsh_line=$(zsh_source_line "$repo/shell/git-sb.zsh")
 
 main() {
 	echo "Installing from $repo"

@@ -9,6 +9,11 @@ keep_copy() {
 	echo "  backup: $copy"
 }
 
+# Quote the checkout path as one literal shell word, including metacharacters.
+zsh_source_line() {
+	printf 'source %q\n' "$1"
+}
+
 # git sb prints "__cd__ <path>", and the zsh function turns it into a cd.
 install_zsh_wrapper() {
 	local zshrc=$1 zsh_line=$2 line_no

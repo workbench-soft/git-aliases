@@ -31,3 +31,14 @@ expect_in 'legacy migration backs up original profile' 'legacy backup exact' "$l
 expect_in 'legacy migration keeps the old wrapper' 'legacy block preserved' "$legacy_profile_out"
 expect_in 'legacy migration appends repo source' 'legacy source installed' "$legacy_profile_out"
 expect_in 'legacy migration is idempotent' 'legacy rerun unchanged' "$legacy_profile_out"
+
+# The generated line must preserve shell metacharacters without expanding them.
+literal_source_path=$'checkout $HOME `printf wrong` \'single\' "double"/shell/git-sb.zsh'
+literal_source_out=$(
+	# shellcheck source=/dev/null
+	. "$repo/install.sh"
+	# shellcheck disable=SC2329  # eval invokes the stub, not the filesystem
+	source() { printf '%s\n' "$1"; }
+	eval "$(zsh_source_line "$literal_source_path")"
+)
+expect_eq 'zsh source line preserves a literal checkout path' "$literal_source_path" "$literal_source_out"

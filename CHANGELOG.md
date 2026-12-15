@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Installer safety** Quote newly generated zsh profile source paths literally so shell metacharacters in the checkout directory are not interpreted.
+
 - **Rebase architecture** Resolve the upstream remote name and ref together in `git r -c`, retaining local, missing and deleted upstream handling.
 
 - **Commit and push reliability** `git cp` stops before committing or pushing when the staged comparison fails, preserving Git's error status.
