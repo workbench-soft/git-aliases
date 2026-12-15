@@ -30,3 +30,9 @@ git -C "$tmp/fork" commit -q --allow-empty -m 'local upstream for git r -c'
 git -C "$tmp/fork" checkout -q local-work
 git -C "$tmp/fork" r -c >/dev/null 2>&1
 expect_eq 'git r -c uses a local upstream' 'local upstream for git r -c' "$(git -C "$tmp/fork" log -1 --format=%s)"
+
+# An untracked branch has no upstream fields; fail without moving HEAD.
+git -C "$tmp/fork" checkout -q --no-track -b untracked-work
+untracked_head=$(git -C "$tmp/fork" rev-parse HEAD)
+expect_refusal 'git r -c refuses a branch without upstream' 'no upstream configured' git -C "$tmp/fork" r -c
+expect_eq 'git r -c preserves HEAD without upstream' "$untracked_head" "$(git -C "$tmp/fork" rev-parse HEAD)"
