@@ -50,6 +50,7 @@ Spec: [delete-branches-and-worktrees](../specs/delete-branches-and-worktrees.md)
 - **What it gives** sets up git config and asks before each change. A second run is safe.
 - **Where** `install.sh` on macOS and Linux, `install.ps1` on Windows.
 - **Alias cleanup** when `GIT_CONFIG_GLOBAL` selects a config, both installers name it and back it up before removing its aliases.
+- **Zsh profiles** newly generated source lines preserve shell metacharacters in the checkout path literally.
 - **Windows profiles** new PowerShell profile entries preserve spaces, dollar signs,
   apostrophes and backticks in the checkout path literally.
 - **Limits** with no terminal, each question gets a no.

@@ -198,3 +198,9 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Why** `git cp` treats every nonzero staged diff status as a change, even when Git cannot compare the index.
 - **Changes** Only status 1 means staged changes. Other failures MUST stop before commit or push and preserve Git's exit status.
 - **Checks** Inject a failed staged comparison and verify its diagnostic, exit status and absence of commit or push. Preserve existing successful push behavior.
+
+### 2026-12-15 Quote the zsh installer source path
+
+- **Why** Double quotes in the generated profile line allow shell expansion of a literal checkout path when the profile loads.
+- **Changes** Newly generated zsh source lines MUST quote the path as one literal shell word. Preserve confirmation, backups and idempotence; do not rewrite previously installed profiles silently.
+- **Checks** Exercise a generated source command with spaces, dollar signs, backticks and both quote characters. Preserve the existing installer acceptance checks.
