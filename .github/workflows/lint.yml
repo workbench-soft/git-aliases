@@ -47,8 +47,10 @@ jobs:
           version: 2026.10.25
           # v1 held a Windows oxfmt install without its tinypool package.
           cache_key_prefix: mise-v2
-      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
+      - uses: workbench-soft/ci/actions/source-lines@e923a4c279ce53ef4a9409a84b40e7b12847b361 # Reviewed shared guard
         if: runner.os == 'Linux'
+        with:
+          setup-tools: "false"
       - run: ./lint.sh
       - run: oxfmt --check
       - run: markdownlint-cli2
