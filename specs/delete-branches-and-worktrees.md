@@ -76,3 +76,8 @@ A deleted branch used to leave its worktree folder on disk. The delete aliases n
 - **Why** `git dbm` used two full local branch enumerations and a repeated string-membership search before displaying the deletion menu.
 - **Change** Read gone-upstream branches in descending committer-date order directly from one Git ref enumeration. Keep the all-branches mode, current-branch exclusion and worktree safety checks unchanged.
 - **Checks** Compare the ordered gone list to the previous two-scan algorithm in the existing isolated remote fixture, log paired timings on Linux and Windows, and retain all existing deletion, locked-worktree and remote-failure checks.
+
+## 2026-12-16 Retain branches when history cannot be read
+
+If the check for unpushed commits fails, keep the affected branch and its
+worktree, report the failure, and continue with the other selections.

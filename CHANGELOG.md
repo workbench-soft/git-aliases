@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Branch cleanup safety** Keep a branch and its worktree when Git cannot check for unpushed commits. The other selected branches can still be cleaned up.
+
 - **Installer safety** Quote newly generated zsh profile source paths literally so shell metacharacters in the checkout directory are not interpreted.
 
 - **Rebase architecture** Resolve the upstream remote name and ref together in `git r -c`, retaining local, missing and deleted upstream handling.

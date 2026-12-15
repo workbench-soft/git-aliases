@@ -36,6 +36,25 @@ picked=$(prune_candidates all | awk -F'\t' '$1 == "unpushed-work"')
 prune_selected "$picked" >"$tmp/out" 2>&1
 expect_eq 'a yes deletes the branch with unpushed commits' '' "$(git branch --list unpushed-work)"
 
+git branch unreadable-history
+git branch safe-to-delete
+read_worktrees
+picked=$(prune_candidates all | awk -F'\t' '$1 == "unreadable-history" || $1 == "safe-to-delete"')
+code=0
+(
+	git() {
+		if [[ $1 == rev-list && ${3:-} == refs/heads/unreadable-history ]]; then
+			return 128
+		fi
+		command git "$@"
+	}
+	prune_selected "$picked"
+) >"$tmp/out" 2>&1 || code=$?
+expect_in 'a failed history read names the retained branch' 'branch retained: unreadable-history' "$(<"$tmp/out")"
+expect_eq 'a failed history read returns a failure' 1 "$code"
+expect_eq 'a failed history read keeps the branch' 'unreadable-history' "$(git branch --list unreadable-history | tr -d ' *+')"
+expect_eq 'a failed history read still deletes other safe branches' '' "$(git branch --list safe-to-delete)"
+
 read_worktrees
 picked=$(prune_candidates all | awk -F'\t' '$3 ~ /^\[worktree detached\]/ || $1 == "delete-odd"')
 prune_selected "$picked" >"$tmp/out" 2>&1
