@@ -171,6 +171,8 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 
 - `git sb` MUST display worktree paths and the current-worktree label without hard-coded ANSI foreground colours, respecting the user's fzf palette.
 - The picker MUST retain textual worktree identification and cancel without switching branches.
+- Branch enumeration failures MUST exit nonzero before opening the picker. The picker MUST treat fzf statuses 1 (no match) and 130 (cancellation) as no-op success, but preserve other error statuses.
+- Regression tests MUST cover enumeration failure, picker failure and cancellation without changing the checked-out branch.
 - A regression test MUST capture the picker input with a forced shared palette and verify that no ANSI escapes appear.
 
 ### 2026-12-14 Refuse surplus checkout arguments
