@@ -37,7 +37,8 @@ if ! git symbolic-ref --quiet HEAD >/dev/null; then
 	fi
 fi
 
-if [[ -n $(git status --porcelain) ]]; then
+local_changes=$(git status --porcelain) || abort 'cannot inspect local changes; nothing reset'
+if [[ -n $local_changes ]]; then
 	echo 'You have local changes:'
 	git status --short
 	ask_yes 'Drop all local changes?' || abort 'aborted'

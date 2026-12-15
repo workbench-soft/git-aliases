@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Safe default-branch reset** `git master` stops before checkout or reset when Git cannot inspect local changes, preserving staged and unstaged edits.
+
 - **Branch picker reliability** `git sb` now reports branch enumeration and fzf failures instead of treating them as successful cancellation.
 
 - Expose the disposable Git repository and installer tests as `mise run e2e` on Windows and Linux.
