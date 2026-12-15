@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Commit and push reliability** `git cp` stops before committing or pushing when the staged comparison fails, preserving Git's error status.
+
 - **Safe default-branch reset** `git master` stops before checkout or reset when Git cannot inspect local changes, preserving staged and unstaged edits.
 
 - **Branch picker reliability** `git sb` now reports branch enumeration and fzf failures instead of treating them as successful cancellation.

@@ -58,6 +58,10 @@ fi
 if git diff --cached --quiet; then
 	echo 'nothing to commit, pushing anyway'
 else
+	status=$?
+	if ((status != 1)); then
+		exit "$status"
+	fi
 	trace_run git commit ${commit_flags[@]+"${commit_flags[@]}"} -m "${words[*]}"
 fi
 
