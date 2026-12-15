@@ -52,7 +52,7 @@ jobs:
       - run: ./lint.sh
       - run: oxfmt --check
       - run: markdownlint-cli2
-      - run: ./test.sh
+      - run: mise run e2e
       - name: Smoke test the Windows cleanup launcher
         if: runner.os == 'Windows'
         shell: powershell

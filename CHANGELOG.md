@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Expose the disposable Git repository and installer tests as `mise run e2e` on Windows and Linux.
+
 - **Current-upstream rebase** Stop when the configured remote upstream has been deleted instead of silently rebasing onto a stale tracking ref. Preserve local upstream support.
 
 - **Safe rebase** `git r` refuses extra arguments before fetching or rebasing.

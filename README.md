@@ -247,7 +247,7 @@ print usage without switching branches or fetching a remote branch.
 ```sh
 mise install     # the pinned shellcheck, shfmt, oxfmt and markdownlint-cli2
 mise run lint    # lint.sh, oxfmt --check and markdownlint-cli2, as CI runs them
-./test.sh        # behaviour: every alias against a throwaway repo
+mise run e2e     # behaviour: every alias against a throwaway repo
 ```
 
 On Windows, run them from Git Bash.
