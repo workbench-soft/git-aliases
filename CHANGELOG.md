@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Branch picker reliability** `git sb` now reports branch enumeration and fzf failures instead of treating them as successful cancellation.
+
 - Expose the disposable Git repository and installer tests as `mise run e2e` on Windows and Linux.
 
 - **Current-upstream rebase** Stop when the configured remote upstream has been deleted instead of silently rebasing onto a stale tracking ref. Preserve local upstream support.

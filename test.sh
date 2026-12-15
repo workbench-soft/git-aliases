@@ -32,6 +32,8 @@ trap 'rm -rf "$tmp"' EXIT
 . "$repo/tests/hard-reset.sh"
 # shellcheck source=tests/branches.sh
 . "$repo/tests/branches.sh"
+# shellcheck source=tests/branch-picker-errors.sh
+. "$repo/tests/branch-picker-errors.sh"
 # shellcheck source=tests/remotes.sh
 . "$repo/tests/remotes.sh"
 # shellcheck source=tests/pick-remote.sh

@@ -11,8 +11,18 @@ need_command fzf
 here=$(git rev-parse --show-toplevel)
 
 main() {
-	local choice branch home
-	choice=$(picker_lines | fzf --ansi --height=40% --reverse --prompt='branch> ' --preview "$log_preview") || exit 0
+	local choice branch home menu status
+	# Fail before invoking the picker if Git could not enumerate branches.
+	menu=$(picker_lines)
+	[[ -n $menu ]] || exit 0
+	choice=$(fzf --ansi --height=40% --reverse --prompt='branch> ' --preview "$log_preview" <<<"$menu") || {
+		status=$?
+		# fzf uses 1 for no match and 130 for cancellation.
+		if ((status == 1 || status == 130)); then
+			exit 0
+		fi
+		exit "$status"
+	}
 	[[ -n $choice ]] || exit 0
 	branch=${choice%% *}
 	need_plain_branch "$branch"
