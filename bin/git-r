@@ -21,100 +21,12 @@ case ${1:-} in
 		[[ -n $current ]] || abort 'detached HEAD, no upstream to rebase onto'
 		# Read both upstream fields from the same ref query.
 		upstream=$(git for-each-ref --format='%(upstream:remotename)%09%(upstream:remoteref)' "refs/heads/$current")
-		remote=${upstream%%
+		remote=${upstream%%$'\t'*}
 		[[ -n $remote ]] || abort 'no upstream configured for the current branch'
 		if [[ $remote == . ]]; then
 			trace_run git rebase '@{u}'
 		else
-			upstream_ref=${upstream#*
-			[[ -n $upstream_ref ]] || abort 'no upstream ref configured for the current branch'
-			# Fetch the exact upstream; a deleted branch must fail rather than
-			# silently rebasing onto a stale remote-tracking ref.
-			trace_run git fetch -- "$remote" "$upstream_ref"
-			target=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
-			trace_run git rebase "$target"
-		fi
-		exit 0
-		;;
-	-*)
-		printf 'unknown flag: %s\n\n' "$1" >&2
-		show_usage "$synopsis" "${flag_help[@]}"
-		;;
-esac
-
-remote=$(pick_remote)
-
-target=${1:-}
-if [[ -z $target ]]; then
-	# A failed lookup ends the script only from an assignment, so it comes first.
-	target=$(remote_head_branch "$remote")
-fi
-
-fetch_remote_branch "$remote" "$target"
-trace_run git rebase "refs/remotes/$remote/$target"
-\t'*}
-		[[ -n $remote ]] || abort 'no upstream configured for the current branch'
-		if [[ $remote == . ]]; then
-			trace_run git rebase '@{u}'
-		else
-			upstream_ref=$(git for-each-ref --format='%(upstream:remoteref)' "refs/heads/$current")
-			[[ -n $upstream_ref ]] || abort 'no upstream ref configured for the current branch'
-			# Fetch the exact upstream; a deleted branch must fail rather than
-			# silently rebasing onto a stale remote-tracking ref.
-			trace_run git fetch -- "$remote" "$upstream_ref"
-			target=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
-			trace_run git rebase "$target"
-		fi
-		exit 0
-		;;
-	-*)
-		printf 'unknown flag: %s\n\n' "$1" >&2
-		show_usage "$synopsis" "${flag_help[@]}"
-		;;
-esac
-
-remote=$(pick_remote)
-
-target=${1:-}
-if [[ -z $target ]]; then
-	# A failed lookup ends the script only from an assignment, so it comes first.
-	target=$(remote_head_branch "$remote")
-fi
-
-fetch_remote_branch "$remote" "$target"
-trace_run git rebase "refs/remotes/$remote/$target"
-\t'}
-			[[ -n $upstream_ref ]] || abort 'no upstream ref configured for the current branch'
-			# Fetch the exact upstream; a deleted branch must fail rather than
-			# silently rebasing onto a stale remote-tracking ref.
-			trace_run git fetch -- "$remote" "$upstream_ref"
-			target=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
-			trace_run git rebase "$target"
-		fi
-		exit 0
-		;;
-	-*)
-		printf 'unknown flag: %s\n\n' "$1" >&2
-		show_usage "$synopsis" "${flag_help[@]}"
-		;;
-esac
-
-remote=$(pick_remote)
-
-target=${1:-}
-if [[ -z $target ]]; then
-	# A failed lookup ends the script only from an assignment, so it comes first.
-	target=$(remote_head_branch "$remote")
-fi
-
-fetch_remote_branch "$remote" "$target"
-trace_run git rebase "refs/remotes/$remote/$target"
-\t'*}
-		[[ -n $remote ]] || abort 'no upstream configured for the current branch'
-		if [[ $remote == . ]]; then
-			trace_run git rebase '@{u}'
-		else
-			upstream_ref=$(git for-each-ref --format='%(upstream:remoteref)' "refs/heads/$current")
+			upstream_ref=${upstream#*$'\t'}
 			[[ -n $upstream_ref ]] || abort 'no upstream ref configured for the current branch'
 			# Fetch the exact upstream; a deleted branch must fail rather than
 			# silently rebasing onto a stale remote-tracking ref.
