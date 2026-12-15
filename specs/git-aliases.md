@@ -192,3 +192,9 @@ The audits of 2026-11-02 and 2026-11-03 changed what `git master` asks and how t
 - **Why** `git r -c` can successfully rebase onto a stale tracking ref after its remote branch is deleted because a normal fetch does not prune it.
 - **Changes** Fetch the configured remote upstream by its exact ref and rebase onto the fetched commit only after a successful fetch. Preserve local upstream support; a failed fetch MUST leave HEAD unchanged.
 - **Checks** Cover deleted remote upstreams, unchanged HEAD on failure, existing fork upstreams and local upstreams in scratch repositories.
+
+### 2026-12-15 Preserve staged comparison errors
+
+- **Why** `git cp` treats every nonzero staged diff status as a change, even when Git cannot compare the index.
+- **Changes** Only status 1 means staged changes. Other failures MUST stop before commit or push and preserve Git's exit status.
+- **Checks** Inject a failed staged comparison and verify its diagnostic, exit status and absence of commit or push. Preserve existing successful push behavior.

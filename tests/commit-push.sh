@@ -52,3 +52,29 @@ for kind in missing ambiguous; do
 	expect_eq "git cp keeps the index with a $kind remote" "$cp_index" "$(git -C "$cp_repo" write-tree)"
 	expect_eq "git cp keeps the worktree with a $kind remote" "$cp_file" "$(git -C "$cp_repo" hash-object file.txt)"
 done
+
+# A failed index comparison is not evidence that there are staged changes.
+mkdir -p "$tmp/cp-diff-error/bin"
+cp "$repo/bin/git-cp" "$repo/bin/_shared.sh" "$repo/bin/_remote.sh" "$tmp/cp-diff-error/bin/"
+cat >>"$tmp/cp-diff-error/bin/_shared.sh" <<'EOF'
+git() {
+	case $1 in
+		symbolic-ref | rev-parse) return 0 ;;
+		diff)
+			printf 'index comparison failed\n' >&2
+			return 7
+			;;
+		commit | push)
+			touch "$CP_DIFF_WRITE"
+			return 0
+			;;
+		*) return 99 ;;
+	esac
+}
+EOF
+cp_diff_write="$tmp/cp-diff-write"
+cp_diff_status=0
+cp_diff_output=$(CP_DIFF_WRITE="$cp_diff_write" bash "$tmp/cp-diff-error/bin/git-cp" -s message 2>&1) || cp_diff_status=$?
+expect_eq 'git cp preserves the index comparison failure' 7 "$cp_diff_status"
+expect_in 'git cp reports the index comparison failure' 'index comparison failed' "$cp_diff_output"
+expect_eq 'git cp does not commit or push after a failed comparison' no "$(exists "$cp_diff_write")"
