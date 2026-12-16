@@ -66,7 +66,7 @@ Spec: [git-aliases](../specs/git-aliases.md).
 
 ## Releases
 
-- **What it gives** a tagged release such as `v2026.10.30.1` for each push to `main` that passes `lint`. Its notes list the commits since the release before.
+- **What it gives** a tagged release such as `v2026.10.30.1` for each qualifying push to `main`. Its notes list the commits since the release before.
 - **Where** the [Releases page](https://github.com/workbench-soft/git-aliases/releases).
 - **Limits** notes only, with no files to download.
 
