@@ -40,7 +40,7 @@ jobs:
       # A push with no change outside Markdown and docs since the last tag cuts no release.
       - name: Look for changes since the last release
         id: affected
-        uses: workbench-soft/ci/actions/affected@bc871e63ee5587e005c36a9af3482c1d5ebeb45a # Reviewed shared action
+        uses: workbench-soft/ci/actions/affected@277af02cdeaf0e6b97389034471dc22a5b869069 # Reviewed shared action
         with:
           since: release
 
