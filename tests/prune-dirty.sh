@@ -12,6 +12,20 @@ expect_refusal 'a worktree with changes waits for a yes' 'worktree retained:' ba
 ' bash "$repo" "$picked"
 expect_eq 'a no keeps the changed files' dirty "$(tail -n 1 "$tmp/dirty/file.txt")"
 expect_in 'a no keeps the branch' 'delete-dirty' "$(git branch --list delete-dirty)"
+
+code=0
+(
+	git() {
+		if [[ "${1:-} ${2:-}" == 'worktree list' ]]; then
+			return 128
+		fi
+		command git "$@"
+	}
+	try_remove_worktree "$tmp/dirty"
+) >"$tmp/out" 2>&1 || code=$?
+expect_eq 'a failed worktree listing stops automatic cleanup' 1 "$code"
+expect_eq 'a failed worktree listing keeps the changed file' dirty "$(tail -n 1 "$tmp/dirty/file.txt")"
+
 answer_yes=yes
 prune_selected "$picked" >"$tmp/out" 2>&1
 expect_in 'the force question warns that files go' 'including uncommitted and untracked files?' "$(<"$tmp/questions")"

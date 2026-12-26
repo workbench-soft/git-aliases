@@ -81,3 +81,9 @@ A deleted branch used to leave its worktree folder on disk. The delete aliases n
 
 If the check for unpushed commits fails, keep the affected branch and its
 worktree, report the failure, and continue with the other selections.
+
+## 2026-12-26 Keep worktrees when Git cannot list them
+
+Automatic cleanup removes a leftover folder only after Git confirms the
+worktree is gone. A failed listing leaves the folder for the existing
+confirmation step.

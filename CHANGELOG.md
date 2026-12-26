@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Worktree cleanup safety** Keep changed files when Git cannot list its worktrees.
+
 - **Branch cleanup safety** Keep a branch and its worktree when Git cannot check for unpushed commits. The other selected branches can still be cleaned up.
 
 - **Installer safety** Quote newly generated zsh profile source paths literally so shell metacharacters in the checkout directory are not interpreted.
