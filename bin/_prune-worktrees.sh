@@ -1,20 +1,22 @@
 #!/usr/bin/env bash
 # Worktree folder removal operations. Source _shared.sh first.
 
-worktree_listed() {
+# Only a completed listing can confirm that Git dropped the worktree.
+worktree_missing() {
 	local field
 	while IFS= read -r -d '' field; do
-		[[ $field == "worktree $1" ]] && return 0
-	done < <(git worktree list --porcelain -z)
+		case $field in
+			"worktree $1") return 1 ;;
+			'listing complete') return 0 ;;
+		esac
+	done < <(git worktree list --porcelain -z && printf 'listing complete\0')
 	return 1
 }
 
-# `git worktree remove` refuses a worktree with changes and leaves it listed.
-# When the listing lost it, git found no changes, and only the folder is left.
 try_remove_worktree() {
 	local folder=$1
 	trace_run git worktree remove -- "$folder" && return 0
-	worktree_listed "$folder" && return 1
+	worktree_missing "$folder" || return 1
 	remove_stale_folder "$folder"
 }
 
@@ -22,7 +24,7 @@ remove_worktree_forced() {
 	local folder=$1
 	trace_run git worktree remove --force -- "$folder" && return 0
 	remove_stale_folder "$folder"
-	worktree_listed "$folder" || return 0
+	worktree_missing "$folder" && return 0
 	trace_run git worktree remove --force -- "$folder"
 }
 
