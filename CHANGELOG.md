@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI** run Linux and Windows checks before merging verified Dependabot updates.
+
 - **Worktree cleanup safety** Keep changed files when Git cannot list its worktrees.
 
 - **Branch cleanup safety** Keep a branch and its worktree when Git cannot check for unpushed commits. The other selected branches can still be cleaned up.

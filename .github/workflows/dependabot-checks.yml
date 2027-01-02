@@ -1,0 +1,68 @@
+name: Dependabot checks
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: dependabot-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # The repo is public, so GitHub runners cost nothing. Git Bash and Linux both
+  # run the aliases, so both get checked.
+  validate:
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'dependabot/')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        # The checks need no push, so the token stays out of .git/config while repo scripts run.
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # mise.toml pins shellcheck, shfmt and oxfmt, so CI lints with the local versions.
+      - name: Install shfmt, shellcheck and oxfmt
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          # Without a pin the action takes the newest mise, and a newer mise once broke the oxfmt install.
+          version: 2026.10.25
+          # v1 held a Windows oxfmt install without its tinypool package.
+          cache_key_prefix: mise-v2
+      - uses: workbench-soft/ci/actions/source-lines@277af02cdeaf0e6b97389034471dc22a5b869069 # Reviewed shared guard
+        if: runner.os == 'Linux'
+        with:
+          setup-tools: "false"
+      - run: ./lint.sh
+      - run: oxfmt --check
+      - run: markdownlint-cli2
+      - run: mise run e2e
+      - name: Smoke test the Windows cleanup launcher
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $repo = Join-Path $env:RUNNER_TEMP 'cleanup test repo'
+          git init $repo
+          if ($LASTEXITCODE -ne 0) { throw 'git init failed' }
+          powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File ./cleanup-worktrees.ps1 -Repository $repo
+          if ($LASTEXITCODE -ne 0) { throw 'cleanup launcher failed' }
+          $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $PWD 'Clean up worktrees.lnk'))
+          if ($link.TargetPath -ne (Join-Path $PWD 'cleanup-worktrees.cmd')) { throw 'wrong shortcut target' }
+          if (-not (Test-Path -LiteralPath (Join-Path $PWD '.cleanup-worktrees.ico'))) { throw 'missing icon' }
