@@ -31,6 +31,12 @@ release before, so a reader sees what changed without reading the log.
 
 ## Changes
 
+### 2027-01-02 Dependabot checks (DB02)
+
+[Shared CI plan DB02](https://github.com/workbench-soft/ci/blob/main/specs/shared-workflows.md#2027-01-02-dependabot-only-pre-merge-checks-and-recovery).
+
+- [ ] DB02-git-aliases: run the existing Linux and Windows lint, E2E and Windows launcher smoke checks on same-repository Dependabot PRs. The trusted callback requires signed metadata, green checks and the exact head. Ordinary PRs retain their existing branch-check switch. Dispatch lint and Release after merge. State: implementation prepared; hosted validation and automated merge remain open.
+
 ### 2026-12-17 Publish releases independently of Checks
 
 REL02 in the [workspace rollout](https://github.com/workbench-soft/workspace/blob/main/specs/release-check-independence.md)
